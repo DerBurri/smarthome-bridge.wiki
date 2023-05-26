@@ -9,7 +9,7 @@
 
 ## Authors
 
-Maximilian Burr + Cedrick Becker
+Maximilian Burr + Cedric Becker
 
 # Einleitung
 
@@ -111,4 +111,4 @@ Minecraft ist kein Smarthome System. Unsere Smarthome Bridge allerdings auch nic
 
 Außerdem gibt es weiterhin das Plugin für unser Kern System, die Smarthome Bridge. Es soll über REST mit dem Minecraft-Smarthome-System kommunizieren.
 
-Das Plugin für das Kernsystem und die Kommunikation über REST wurden in diesem Projekt nicht mehr umgesetzt. Das Minecraft-Smarthome jedoch wurde implementiert und befindet sich in einem nutzbaren Zustand (davon abgesehen, dass es nicht mit der Smarthome Bridge kommunizieren kann und deshalb noch nicht sooo viel praktischen Nutzen hat)
+Das Plugin für das Kernsystem und die Kommunikation über REST wurden in diesem Projekt nicht mehr umgesetzt. Das Minecraft-Smarthome jedoch wurde implementiert und befindet sich in einem nutzbaren Zustand (davon abgesehen, dass es nicht mit der Smarthome Bridge kommunizieren kann und deshalb noch nicht sooo viel praktischen Nutzen hat).
