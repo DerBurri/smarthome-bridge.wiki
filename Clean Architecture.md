@@ -32,6 +32,8 @@ Die Aufgabe von `controller` ist, ein Smarthome mit verschiedenen Geräten und d
 
 `minecraft` bindet einen Minecraft-Server als "UI" ein, um Zustände des Smarthomes darin anzeigen, ändern sowie Geräte hinzufügen und entfernen zu können.
 
+`minecraft-adapter` passt den Minecraft Server an die Schnittstelle von `controller` an. Er abstrahiert gewissermaßen die Eigenheiten des Verhaltens von Minecraft weg, die auch nach der Abstraktion der eigentlichen Dependency des Minecraft Servers noch bleiben.
+
 Im Folgenden soll beispielhaft gezeigt werden, wie Dependency Inversion eingesetzt wurde, um Kommunikation zwischen den Schichten nicht nur von Plugin zu Adapter zu Anwendungscode, sondern auch andersrum zu ermöglichen.
 
 Das Interface [DeviceIdentifier](https://github.com/DerBurri/smarthome-bridge/blob/8972b3e83726dde0a14f9612becfd3229790dd61/plugins/minecraft-plugin/controller/src/main/java/home/smart/minecraft_plugin/controller/api/DeviceIdentifier.java) im Modul Controller wird vom Controller zur Identifikation und Unterscheidung von Geräten genutzt. Das Minecraft-Plugin Muss beim Hinzufügen eines Geräts eine Instanz von DeviceIdentifier übergeben. Es ist seine Aufgabe, es so zu implementieren, dass mittels der `equals` und `hashCode` Methode eine Unterscheidung verschiedener Geräte möglich ist und dass das Plugin mit dem korrekten DeviceIdentifier das entsprechende Gerät zuordnen kann, um beispielsweise eine Zustandsänderung anzuzeigen. Das Modul Controller trifft jedoch keine weiteren Annahmen, wie das geschehen soll.
