@@ -25,35 +25,58 @@ Die Anwendung wird in mehrere unabhängig lauffähige Teile getrennt. Die unabh�
 Der Kernteil übernimmt die Kommunikation und Verwaltung der einzelnen Systeme.
 Er verwaltet eine Konfiguration und kennt alle Geräte. Übernimmt die Kommunikation und die Transformation der Nachrichten für die einzelnen Smarthome Systeme die mit der SmartHome Bridge angesprochen werden.
 
-Um die Funktionalität des Kerns unabhängiger von Drittbibliotheken zu gestalten, wurde mithilfe der Clean Architecture eine Plugin mit einhietlicher Schnittstelle geschaffen.
+Um die Funktionalität des Kerns unabhängiger von Drittbibliotheken zu gestalten, wurde mithilfe der Clean Architecture eine Plugin mit einheitlicher Schnittstelle geschaffen.
 
-
+Neue Features für die Bridge können somit als Plugin angebunden werden.
 
 
 ```mermaid
 classDiagram
 
-Loader --> Core : creates
+Loader --> "1" Core : creates
 Loader ..> ICore : communicates
-Core "1" --> "0..n" IPlugin : communicates
-Loader --> Plugin1 : creates
+Loader --> "1" Plugin1 : creates
 Loader --> Plugin2 : creates
+Core  --> "0..n" IPlugin : communicates
 Core ..|> ICore : implements
+Core ..|> IAppState: implements
+Core ..> IAppState
+
+EventPublisher ..> EventReceiver : sendsMessages
+IAppState -- ApplicationState 
 Plugin1 ..|> IPlugin : implements
-Plugin1 --> EventBus_Observer
+Plugin1 --> Receiver
+Plugin1 --> EventPublisher
 Plugin2 ..|> IPlugin : implements
-EventBus_Observer ..|> IPublisher : implements
-EventBus_Observer ..|> IReceiver : implements
-Loader --> EventBus : creates
+EventReceiver ..|> IReceiver
+EventPublisher --|> IPublisher
+Plugin2 --> IPublisher
+Plugin2 --> IReceiver
+EventPublisher ..|> IPublisher : implements
+EventReceiver ..|> IReceiver : implements
+
+
 
 class Core{
- +dummy()
+ 
 }
 
 class ICore{
     <<interface>>
     +run()
     +getCore()
+}
+
+class IAppState{
+    <<interface>>
+    ApplicationState
+    +setState(ApplicationState state)
+    +getState() : ApplicationState
+}
+
+class ApplicationState{
+    <<enumeration>>
+    
 }
 
 class IPlugin {
@@ -73,10 +96,6 @@ class IReceiver {
   +dummy()
 }
 
-
-class EventBus {
-  +dummy()
-}
 
 
 ```
