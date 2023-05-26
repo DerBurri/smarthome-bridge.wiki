@@ -1,3 +1,21 @@
 # Tests
 
+Das Interface [CurrentConverter](https://github.com/DerBurri/smarthome-bridge/blob/539a999decae7f512d456e631f55386119eb1c9d/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/util/CurrentConverter.java) (Implementierung in [SadCurrentConverter](https://github.com/DerBurri/smarthome-bridge/blob/539a999decae7f512d456e631f55386119eb1c9d/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/util/SadCurrentConverter.java)) stellt Methoden zur Verfügung, die zur Konvertierung digitaler oder analoger Werte anderer Smarthome-Systeme in Minecraft Redstone-Signalstärke (ein ganzzahliger Wert von 0 bis 15) und zurück genutzt werden können. Die Werte anderer Systeme (nachfolgend "Zustand") sind natürliche Zahlen mit angegebener Obergrenze.
+
+Dabei sollen folgende Regeln eingehalten werden:
+
+1. 0 wird zu 0
+
+2. NUR 0 wird zu 0
+
+3. der höchstmögliche Zustand wird zur höchstmöglichen Signalstärke und umgekehrt.
+
+4. die restlichen Werte sollen möglichst linear interpoliert werden, ohne die anderen Regeln zu verletzen.
+
+Um die Einhaltung einiger dieser Regeln sicherzustellen, wurden [Testfälle](https://github.com/DerBurri/smarthome-bridge/blob/539a999decae7f512d456e631f55386119eb1c9d/plugins/minecraft-plugin/minecraft_adapter/src/test/java/home/smart/minecraft_plugin/minecraft_adapter/util/SadCurrentConverterTest.java) geschrieben. Zunächst exisitieren verschiedene Tests, die das Übergeben ungültiger Werte (z.B. negative Werte oder Signalstärken über 15) sowie ungültiger Kombinationen von Werten (ein Zustand, der über dem angegebenen Limit liegt) testen. In diesem Fall wird das Werfen einer Exception erwartet.
+
+Aktuell existieren nur Tests mit digitalen Zuständen. Dabei werden Regel 1 und 3 von vier Tests (2 für je zwei Richtungen) behandelt. Außerdem werden die direkten Nachbarn der Signalstärke 0 und 15, nämlich 1 und 14 sowie ein Wert dazwischen getestet. Dass Regel 4 stimmt, wird also nur angenommen. Basierend auf dieser Annahme lässt sich jedoch die Einhaltung von Regel 2 schlussfolgern, da durch die Prüfung der direkten Nachbarn von 0 und 15 kein Zustand, der nicht dazwischen liegt, mehr erreicht werden kann.
+
+
+
 
