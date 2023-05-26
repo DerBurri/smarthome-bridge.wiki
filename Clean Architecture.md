@@ -1,5 +1,16 @@
 ## Clean Architecture
 
+### Kernteil
+
+Um die Clean Architecture im Kernteil zu ermöglichen wurde eine PluginArchitektur entwickelt. Der Kern hat keine Abhängigkeiten auf die jeweiligen Plugins. Er stellt ein IPlugin Interface bereit, was von den jeweiligen Plugins implementiert werden muss, damit Sie mit dem Kern kommunizieren können.
+So können sehr leicht Programmteile entfernt oder hinzugefügt werden ohne vorhandenen Source Code zu verletzen
+Da die Plugins trotzdem geladen und instanziiert werden, wurde ein Plugin `Loader` entwickelt, der mithilfe eines ClassLoaders die Plugin Klassen nachladen kann.
+
+Der Core hat durch das `IPlugin` Interface keine Abhängigkeiten an andere Programmteile.
+
+
+### Minecraft-Plugin
+
 Das Minecraft-Smarthome wurde mittels der Clean Architecture in Module unterteilt. Seine Aufgabe ist es, einen Minecraft-Server zu einem Smarthome-System zu machen, und über das Netzwerk mit dem Smarthome-Connector zu kommunizieren. Dabei ergeben sich zwei offensichtliche Abängigkeiten, nämlich die Netzwerk-Kommunikation und die Interaktion mit dem Minecraft-Server.
 Natürlich gibt es hier inhärente Abhängigkeiten, die auch durch Nutzung der Clean Architecture nicht verhindert werden. Es wurde jedoch versucht, diese auf ein Minimum zu beschränken. Dazu wurde herausgearbeitet, welche Eigenschaften von Minecraft notwendig sind, um darin ein Smarthome-System umzusetzen. Jedes Software-System, das diese Eigenschaften besitzt, kann somit ohne Änderung des Applikations-Codes Minecraft ersetzen.
 Auch die Abhängigkeit auf unseren Smarthome-Connector ist vorgesehen. Da dieser ebenfalls von uns entwickelt wurde, ist ein Austausch hier nicht vorgesehen. Trotzdem wurde die Schnittstelle zwischen beiden zur Erleichterung von potentiellen späteren Änderungen minimal gehalten.
@@ -38,3 +49,5 @@ Die Dependency Injection wurde verwendet, um Instanzen der Interfaces an den Ste
 Zum Instantiieren der Klassen bei Programmstart besitzt jedes Modul ein Subpackage namens `start`, welches eine oder mehrere Starter-Klassen beinhaltet, die von Starter-Klassen von in der Clean-Code-Zwiebel weiter außen liegenden Module verwendet werden können. Diese Start-Klassen instantiieren jeweils Klassen in ihrem Modul und bieten die Instanzen über Getter an. Ein weiter außen liegendes Modul holt sich die Instanzen und füttert damit und mit eigenen Instanzen die Dependency Injection seiner Klassen.
 
 Anstatt einer main-Methode wird das Programm vom Minecraft-Server gestartet. Der Einstiegspunkt für unseren Code wandert damit in eine Unterklasse von org.bukkit.plugin.java.JavaPlugin ([MinecraftPlugin](https://github.com/DerBurri/smarthome-bridge/blob/8972b3e83726dde0a14f9612becfd3229790dd61/plugins/minecraft-plugin/minecraft/src/main/java/home/smart/minecraft_plugin/minecraft/api/MinecraftPlugin.java#LL29C30-L29C30)). Da `minecraft` das einzige Modul mit Abhängigkeit auf die Minecraft-API ist, befindet sich diese dort. Darin wird beim Aufruf der `onEnable` Methode die Starter-Klasse des Moduls `minecraft` instantiiert.
+
+

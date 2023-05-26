@@ -4,6 +4,8 @@
   - [Authors](#authors)
 - [Einleitung](#einleitung)
   - [Software Design Core](#software-design-core)
+    - [Kernteil](#kernteil)
+    - [Minecraft-Plugin](#minecraft-plugin)
 
 ## Authors
 
@@ -16,7 +18,17 @@ Eine Smarthome Bridge, ermöglicht es verschiedene Smarthome Systeme unterschied
 
 ## Software Design Core
 
-The UML Design
+Die Anwendung wird in mehrere unabhängig lauffähige Teile getrennt. Die unabhängigen Module werden mittels eines Buildsystems unabhängig voneinander verwaltet. Dazu verwenden wir das Buildsystem Maven für Java.
+
+
+### Kernteil
+Der Kernteil übernimmt die Kommunikation und Verwaltung der einzelnen Systeme.
+Er verwaltet eine Konfiguration und kennt alle Geräte. Übernimmt die Kommunikation und die Transformation der Nachrichten für die einzelnen Smarthome Systeme die mit der SmartHome Bridge angesprochen werden.
+
+Um die Funktionalität des Kerns unabhängiger von Drittbibliotheken zu gestalten, wurde mithilfe der Clean Architecture eine Plugin mit einhietlicher Schnittstelle geschaffen.
+
+
+
 
 ```mermaid
 classDiagram
@@ -28,10 +40,10 @@ Loader --> Plugin1 : creates
 Loader --> Plugin2 : creates
 Core ..|> ICore : implements
 Plugin1 ..|> IPlugin : implements
-Plugin1 --> EventBus
+Plugin1 --> EventBus_Observer
 Plugin2 ..|> IPlugin : implements
-EventBus ..|> IPublisher : implements
-EventBus ..|> IReceiver : implements
+EventBus_Observer ..|> IPublisher : implements
+EventBus_Observer ..|> IReceiver : implements
 Loader --> EventBus : creates
 
 class Core{
@@ -68,4 +80,6 @@ class EventBus {
 
 
 ```
+
+### Minecraft-Plugin
 
