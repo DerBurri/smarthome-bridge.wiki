@@ -1,4 +1,4 @@
-# Software Design pattern
+# Software Design Pattern
 
 In der Anwendung werden mehrere Design Pattern umgesetzt.
 
@@ -10,9 +10,9 @@ Im aktuellen Zustand gibt es nur eine Art von Plugin, später soll noch mit eine
 
 Beispielsweise in Plugins für Frontends, SmartHome Systeme oder Funktionalitätserweiterungen des Kerns.
 
-Im aktuellen Zustand kann die Loader Klase, die die Klassendateien der Plugins sucht und lädt nur Plugin.class Dateien laden, die im Java Classpath an der richtigen Stelle liegen. Um die Erweiterung durch unterschiedliche Plugins zu ermöglichen, müsste diese Klasse ebenso umgebaut werden.
 
 
+Im aktuellen Zustand kann die Loader Klasse, die die Klassendateien der Plugins sucht, nur Plugin.class Dateien laden, die im Java Classpath an der richtigen Stelle liegen. Um die Erweiterung durch unterschiedliche Plugins zu ermöglichen, müsste diese Klasse ebenso umgebaut werden.
 
 ```java
 package pluginmanager;
@@ -40,7 +40,7 @@ Loader --> PluginFactory
 Core --- PluginFactory
 ```
 
-## Dekorator Pattern
+## Dekorierer Pattern
 
 Im Minecraft Smarthome werden Zustände von Minecraft-Blöcken geändert, um Outputs zu visualisieren. Daher gibt es im Interface [BlockUpdater](https://github.com/DerBurri/smarthome-bridge/blob/539a999decae7f512d456e631f55386119eb1c9d/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/api/implement/BlockUpdater.java) ein Methode namens `doUpdate`, die eine BlockUpdate-Instanz mit Informationen wie dem betreffenden Block oder dem neuen Zustand erwartet. Eine Implementierung dieses Interfaces namens [SadBlockUpdater](https://github.com/DerBurri/smarthome-bridge/blob/539a999decae7f512d456e631f55386119eb1c9d/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/control/SadBlockUpdater.java) implementiert diese Methode und führt beim Aufruf das Update durch. Da Minecraft aber Minecraft ist und Minecraft-Dinge macht, reicht das so nicht aus.
 
