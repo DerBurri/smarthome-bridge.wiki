@@ -9,7 +9,7 @@ Da die Plugins trotzdem geladen und instanziiert werden, wurde ein Plugin `Loade
 Der Core hat durch das `IPlugin` Interface keine Abhängigkeiten an andere Programmteile.
 
 
-### Minecraft-Plugin
+### Minecraft-Smarthome
 
 Das Minecraft-Smarthome wurde mittels der Clean Architecture in Module unterteilt. Seine Aufgabe ist es, einen Minecraft-Server zu einem Smarthome-System zu machen, und über das Netzwerk mit dem Smarthome-Connector zu kommunizieren. Dabei ergeben sich zwei offensichtliche Abängigkeiten, nämlich die Netzwerk-Kommunikation und die Interaktion mit dem Minecraft-Server.
 Natürlich gibt es hier inhärente Abhängigkeiten, die auch durch Nutzung der Clean Architecture nicht verhindert werden. Es wurde jedoch versucht, diese auf ein Minimum zu beschränken. Dazu wurde herausgearbeitet, welche Eigenschaften von Minecraft notwendig sind, um darin ein Smarthome-System umzusetzen. Jedes Software-System, das diese Eigenschaften besitzt, kann somit ohne Änderung des Applikations-Codes Minecraft ersetzen.
@@ -40,7 +40,7 @@ Die Klasse SadBlockIdentifier (LINK) in `minecraft-adapter` erweitert DeviceIden
 
 `controller` kann somit verschiedene DeviceIdentifier des Minecraft-Plugins auf Gleichheit prüfen, indem die Positionen der zu den Geräten zugehörigen Blöcke verglichen werden und das, obwohl das Modul nichts von Blöcken weiß.
 
-Als weiteres Beispiel bietet sich der verwendete Logger. Es war von Interesse, Logging-Ausgaben auf der Minecraft-Server-Konsole auszugeben. Da `controller` nichts von Minecraft wissen darf und `minecraft-adapter` nicht mit Minecraft sprechen darf, wird wieder Dependency Inversion eingesetzt. Das Interface [Logger](https://github.com/DerBurri/smarthome-bridge/blob/8972b3e83726dde0a14f9612becfd3229790dd61/plugins/minecraft-plugin/controller/src/main/java/home/smart/minecraft_plugin/controller/model/Logger.java) im Modul Controller stellt Methoden zum Loggen auf verschiedenen Severity-Stufen bereit.
+Als weiteres Beispiel bietet sich der verwendete Logger an. Es war von Interesse, Logging-Ausgaben auf der Minecraft-Server-Konsole auszugeben. Da `controller` nichts von Minecraft wissen darf und `minecraft-adapter` nicht mit Minecraft sprechen darf, wird wieder Dependency Inversion eingesetzt. Das Interface [Logger](https://github.com/DerBurri/smarthome-bridge/blob/8972b3e83726dde0a14f9612becfd3229790dd61/plugins/minecraft-plugin/controller/src/main/java/home/smart/minecraft_plugin/controller/model/Logger.java) im Modul Controller stellt Methoden zum Loggen auf verschiedenen Severity-Stufen bereit.
 
 Die Klasse [SadLogger](https://github.com/DerBurri/smarthome-bridge/blob/8972b3e83726dde0a14f9612becfd3229790dd61/plugins/minecraft-plugin/minecraft/src/main/java/home/smart/minecraft_plugin/minecraft/control/SadLogger.java) in `minecraft` implementiert dieses Interface und seine Methoden und gibt die Aufrufe an den Minecraft-Server-Logger weiter. Der typischerweise in Java für Implementierungen von gleichnamigen Interfaces verwendete Suffix "Impl" wurde aus nicht sinnvollen Gründen in diesem Projekt durch den Präfix "Sad" ersetzt.
 
