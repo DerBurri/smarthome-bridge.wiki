@@ -4,12 +4,6 @@ Programming Principles
 SOLID
 -----
 
-- **S** - Supercode, der offen ist für Erweiterungen.
-- **O** - Oma, die keine Angst vor Änderungen hat.
-- **L** - Lachendes Interface, das sich nicht ernst nimmt.
-- **I** - Inversion of Control: Wenn du denkst, du hast die Kontrolle, aber es ist nur ein IoC-Container.
-- **D** - Dependency Injection: Die Kunst, Abhängigkeiten in deine Code-Party einzuladen.
-
 
 ### Single Responsibility Principle
 
@@ -23,18 +17,12 @@ Jede Klasse der Configuration Architektur hat eine oder höchstens 2 Funktionen.
 
 #### Klasse Configuration
 
-Das Klassenkonstrukt um Configuration ist in mehrere Subklassen aufgebaut, die alle einzelne Aufgaben übernehmen.
+Das Klassenkonstrukt um [Configuration](https://github.com/DerBurri/smarthome-bridge/commit/741bc5e5bccf22525ae1ef67f4d1b8da208c490b#diff-d29646b68aa9828927be22a8175428cfe80704aa9dfc9a0f6bfd8ef4a0d8f989) ist in mehrere Subklassen aufgebaut, die alle einzelne Aufgaben übernehmen.
 
-Die Klasse Configuration hat die Aufgabe die Konfiguration bereitzustellen, sie implementiert die Schnittstelle zu anderen Programmteilen an über die Plugin Schnittstelle des Kerns. Dies macht sie indem sie das Interface "IConfiguration" implementiert.
+Die Klasse [Configuration](https://github.com/DerBurri/smarthome-bridge/commit/741bc5e5bccf22525ae1ef67f4d1b8da208c490b#diff-d29646b68aa9828927be22a8175428cfe80704aa9dfc9a0f6bfd8ef4a0d8f989) hat die Aufgabe die Konfiguration bereitzustellen, sie implementiert die Schnittstelle zu anderen Programmteilen an über die Plugin Schnittstelle des Kerns. Dies macht sie indem sie das Interface [IConfiguration](https://github.com/DerBurri/smarthome-bridge/commit/741bc5e5bccf22525ae1ef67f4d1b8da208c490b#diff-1509963eb825ab5d7b78a2e67b135ad5976c32301f67110f6267e3a4dda4d225) implementiert.
 
 Die Aufgabenteilung durch das Single Responsibility Prinzip wird dadurch erreicht, dass Funktionalitäten wie das Speichern der Configuration auf dem Dateisystem und das Laden der jeweiligen Konfiguration in einzelne Klassen ausgelagert wurden. Ebenso wurde die Datenhaltung der Konfiguration in einem Baum in einer extra Klassenstruktur ausgelagert.
 
-
-```java
-class Configuration{}
-
-
-```
 
 ```mermaid
 classDiagram
@@ -74,10 +62,18 @@ class ConfigTree{
 
 ### Open-Closed Principle
 
-![Alt](/images/open-closed.png)
+[PluginLoader Commit](https://github.com/DerBurri/smarthome-bridge/commit/aecbe9f6d3658bf414a86da1dd894667569c99ff)
 
-Durch das 'IPlugin' Interface im Kernteil unserer Anwendung wird das Open-Closed Principle umgesetzt.
-Da das 'IPlugin' Interface die load Methode bereitstellt, die von jedem Kernplugin implementiert wird. Durch die Implementierung der Load Methode in jedem Kernplugin, wird sichergestellt dass jedes Plugin seine eigene Initialisierung durchführen kann, ohne dass bestehender Code der 'Loader' oder 'Core' Klasse verändert wird.
+
+Durch das [IPlugin](https://github.com/DerBurri/smarthome-bridge/commit/aecbe9f6d3658bf414a86da1dd894667569c99ff#diff-50c18d409e441b9188e15809e03c52c4b1fa00e41fddbc72027f05a46a6e231c) Interface im [Loader](https://github.com/DerBurri/smarthome-bridge/commit/aecbe9f6d3658bf414a86da1dd894667569c99ff#diff-38dfacc66e23f9be8438934e7978d8bd75a9665289d8ed35aed6b278a3745346) Programmteil unserer Anwendung wird das Open-Closed Principle umgesetzt.
+
+Die Schnittstellendefinitionen sind jedoch zum aktuellen Punkt noch nicht final, es müssen noch Anpassungen durchgeführt werden um den endgültigen Designvorstellungen gerecht zu werden.
+Deswegen wird das Interface Segregation Principle noch nicht zur vollen Zufriedenheit umgesetzt. (Trennung von Notifications und Load Funktionalität im erwähnten Commit: [PluginLoader Commit](https://github.com/DerBurri/smarthome-bridge/commit/aecbe9f6d3658bf414a86da1dd894667569c99ff))
+
+Das IPlugin Interface stellt die `load` Methode bereit, die von jedem Kernplugin implementiert werden muss. (Beispiel für Plugin: [ServletPlugin](https://github.com/DerBurri/smarthome-bridge/commit/aecbe9f6d3658bf414a86da1dd894667569c99ff#diff-5aedecd249d70e5b233e7a7eeb944ed3555885569d1afa1f67e478200157de59)) Durch die Implementierung der `Load` Methode in jedem Kernplugin, wird sichergestellt dass jedes Plugin seine eigene Initialisierung durchführen kann, ohne dass bestehender Code der `Loader` oder `Core` Klasse verändert wird.
+So können verschiedene Plugins dynamisch vom Kern oder einem externen Loader geladen und an den Kern angedockt werden.
+
+
 
 ```java
 
@@ -99,9 +95,11 @@ public interface IPlugin {
 
 Wird die Load Methode aufgerufen initialisiert sich jedes Kernplugin selbst mit einer angepassten Loadmethode.
 
+Der [Loader](https://github.com/DerBurri/smarthome-bridge/commit/aecbe9f6d3658bf414a86da1dd894667569c99ff#diff-38dfacc66e23f9be8438934e7978d8bd75a9665289d8ed35aed6b278a3745346) ruft von jedem Plugin, das sich im passenden Java Package befindet nach der Objekterstellung die Load Methode auf um das Plugin zu initialisieren.
+
 ### Liskov Substitution Principle
 
-In der `Configuration`Klassenhierachie, die bereits in [Klasse Configuration](#klasse-configuration) beschrieben wurde, wird das Liskovo Substituion Principle umgesetzt. Der Commit in der das Liskov Substitution Principle umgesetzt wurde ist der gleiche wie der Commit in dem das Single Responsibility Principle umgesetzt wurde.
+In der `Configuration` Klassenhierachie, die bereits in [Klasse Configuration](#klasse-configuration) beschrieben wurde, wird das Liskov Substituion Principle umgesetzt. Der Commit in der das Liskov Substitution Principle umgesetzt wurde ist der gleiche wie der Commit in dem das Single Responsibility Principle umgesetzt wurde: [Configuration Commit](https://github.com/DerBurri/smarthome-bridge/commit/741bc5e5bccf22525ae1ef67f4d1b8da208c490b)
 
 Die Klassen `ConfigMap` und `ConfigKey` erben von der Klasse `ConfigTree`. Die einzelnen Klassen haben dabei folgende Funktion.
 
@@ -112,6 +110,7 @@ Die Klassen `ConfigMap` und `ConfigKey` erben von der Klasse `ConfigTree`. Die e
 3. Abgeleitete Klasse ConfigKey: Die Klasse ConfigKey erweitert ebenfalls die Basisklasse ConfigTree. Sie repräsentiert einen einzelnen Konfigurationsschlüssel mit einem Wert.
 
 Zusammenfassend lässt sich sagen, dass das gezeigte Codebeispiel das Liskov-Substitutionsprinzip einhält, da die abgeleiteten Klassen die Verträge der Basisklasse einhalten und deren Funktionen erweitern, ohne das erwartete Verhalten zu ändern.
+
 ### Interface Segregation Principle
 
 Die im Abschnitt "[Dekorierer Pattern](#Dekorierer Pattern)" beschriebenen Klassen [SadQueueingBlockUpdater](https://github.com/DerBurri/smarthome-bridge/blob/539a999decae7f512d456e631f55386119eb1c9d/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/control/SadQueueingBlockUpdater.java) und [SadChunkedBlockUpdater](https://github.com/DerBurri/smarthome-bridge/blob/539a999decae7f512d456e631f55386119eb1c9d/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/control/SadChunkedBlockUpdater.java) implementieren beide das [BlockUpdater](https://github.com/DerBurri/smarthome-bridge/blob/539a999decae7f512d456e631f55386119eb1c9d/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/api/implement/BlockUpdater.java) Interface. Beide besitzen jedoch noch eine weitere Schnittstelle, da auf Minecraft-Ticks beziehungsweise Chunk Load Events reagiert werden muss. Wären die entsprechenden Methoden im BlockUpdater Interface deklariert, würde das Dekorierer Pattern so nicht mehr funktionieren, da jede Implementierungen auf Ticks und Chunk Loads reagieren müsste. Stattdessen sind diese Methoden daher in eigenen Interfaces namens [RedstoneTickListener](https://github.com/DerBurri/smarthome-bridge/blob/539a999decae7f512d456e631f55386119eb1c9d/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/api/call/RedstoneTickListener.java) und [ChunkLoadListener](https://github.com/DerBurri/smarthome-bridge/blob/539a999decae7f512d456e631f55386119eb1c9d/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/api/call/ChunkLoadListener.java) deklariert. So kann der aufrufende Code ([SadMinecraftEventUnpacker](https://github.com/DerBurri/smarthome-bridge/blob/539a999decae7f512d456e631f55386119eb1c9d/plugins/minecraft-plugin/minecraft/src/main/java/home/smart/minecraft_plugin/minecraft/control/SadMinecraftEventUnpacker.java)) mit dem jeweils benötigten Interface arbeiten und hat keine unnötig starke Kopplung an andere involvierte Mechaniken wie BlockUpdates.
@@ -125,11 +124,11 @@ Desweiteren wird das Inversion of Control (IoC) Muster verwendet.
 
 Anstatt Abhängigkeiten zu Implementierungen einer Klasse zu haben, hat die Klasse [Core](https://github.com/DerBurri/smarthome-bridge/commit/6a3570be04b17379ddcd349504a7fa4352c172f1#diff-5af001c8aa241046a0047be323eca831b886b2ff2d1160a6e24c2a1b10dc6ef4) nur Abhängigkeiten zu abstrakten Schnittstellen um das Dependency Inversion Principle umzusetzen.
 
-Die Klasse Core hat eine Abhängigkeit von der abstrakten Schnittstelle IConfiguration. Statt direkt eine konkrete Implementierung von IConfiguration zu instanziieren, wird die konkrete Implementierung über den Konstruktor als Abhängigkeit übergeben. Dadurch hängt Core nicht von einer spezifischen Implementierung ab, sondern von der abstrakten Schnittstelle.
-Die Klasse Core hat auch eine Abhängigkeit von der abstrakten Schnittstelle IPluginFactory. Auch hier wird die konkrete Implementierung über den Konstruktor als Abhängigkeit übergeben, anstatt direkt eine spezifische Implementierung zu instanziieren.
-Die Klasse Core hat ebenfalls Abhängigkeiten von den abstrakten Schnittstellen IPublisher und IReceiver. Auch hier werden die konkreten Implementierungen über den Konstruktor als Abhängigkeiten übergeben.
+Die Klasse Core hat beispielsweise eine Abhängigkeit von der abstrakten Schnittstelle [IConfiguration](https://github.com/DerBurri/smarthome-bridge/commit/137ed222fd78e12b44cfea50730d4d0835c851e4#diff-1509963eb825ab5d7b78a2e67b135ad5976c32301f67110f6267e3a4dda4d225). Statt direkt eine konkrete Implementierung von einer Klasse zu instanziieren, die die Funktionalität von IConfiguration aufweist, wird die konkrete Implementierung über den Konstruktor als Abhängigkeit übergeben. Dadurch hängt Core nicht von einer spezifischen Implementierung ab, sondern nur von der abstrakten Schnittstelle.
+Die Klasse Core hat auch eine Abhängigkeit von der abstrakten Schnittstelle [IPluginFactory](https://github.com/DerBurri/smarthome-bridge/commit/92d95b9b602404d301e60ca55ec0bd73f21b95c4#diff-ffe57f64aad1e41b9cf1987a9fd33be1bd8b25edb6f50a7a809a7343a4e694e2). Auch hier wird die konkrete Implementierung über den Konstruktor als Abhängigkeit übergeben, anstatt direkt eine spezifische Implementierung zu instanziieren.
+Die Klasse Core hat ebenfalls Abhängigkeiten von den abstrakten Schnittstellen IPublisher und IReceiver. Auch hier werden die konkreten Implementierungen über den Konstruktor als Abhängigkeiten übergeben. Diese 2 Klassen werden jedoch zukünftig in Plugins ausgelagert.
 
-Die Abhängigkeit von abstrakten Schnittstellen wird auch in beide Richtungen verwendet, durch die Implementierung des ICore Interfaces kann die Core auch von anderen Plugin Loadern verwendet werden.
+Die Abhängigkeit von abstrakten Schnittstellen wird auch in beide Richtungen verwendet, durch die Implementierung des ICore Interfaces kann der Core auch von anderen Plugin Loadern verwendet werden. Der Core soll zukünfig eine Liste von `Core Features` anzubieten, die durch die Plugins erweitert werden kann. Dadurch können Features die von Plugins geschaffen wurden anderen Plugins zur Verfügung gestellt werden. 
 
 ```mermaid
 classDiagram
@@ -171,8 +170,8 @@ Die Klasse Core nimmt die abhängigen Objekte
 - `publisher`
 - `receiver`
 
-im Konstruktor entgegen. Dadurch wird die Kontrolle über die Erstellung und Bereitstellung dieser Objekte an den aufrufenden Code (den sogenannten "Inversion of Control Container" oder "IoC Container") übergeben.
+im Konstruktor entgegen. Dadurch wird die Kontrolle über die Erstellung und Bereitstellung dieser Objekte an den aufrufenden Code (den sogenannten "Inversion of Control Container" oder "IoC Container") übergeben. Im Falle der Smarthome-Bridge übernimmt die [PluginLoader](https://github.com/DerBurri/smarthome-bridge/commit/92d95b9b602404d301e60ca55ec0bd73f21b95c4#diff-38dfacc66e23f9be8438934e7978d8bd75a9665289d8ed35aed6b278a3745346) Klasse in Verbindung mit der [PluginFactory](https://github.com/DerBurri/smarthome-bridge/commit/92d95b9b602404d301e60ca55ec0bd73f21b95c4#diff-540f3577cd003d73c4ce87986dec9b8a9904fc15f3dcda31d84c8c4639adaa58) diese Funktion
 Durch die Verwendung eines IoC Containers wird die Erstellung der abhängigen Objekte zentralisiert und die Abhängigkeiten zwischen den Komponenten des Systems werden entkoppelt. Dadurch wird die Flexibilität, Erweiterbarkeit und Austauschbarkeit des Systems verbessert.
-Der Inversion of Control Container ist im Falle des Kernteils des Smarthome Bridge Projektes die `Loader` Klasse. Sie stellt die Objekte bereit, die in der Core Klasse verwendet werden.
-Im aktuellen Zustand des Projektes werden Basisfunktionalitäten wie Nachrichtenaustausch und Configuration direkt per Objekt übergeben und von der Loader Klasse instanziiert. In den nächsten Schritten sollen nur noch die Plugins übergeben werden, die von der Loader Klasse initialisiert werden. Es werden jedoch nur Interfaces übergeben um eine lose Kopplung zu gewährleisten und nicht von konkreten Implementierung beispielsweise der PluginFactory abhängig zu sein.
+Die `Loader` Klasse stellt die Objekte bereit, die in der `Core` Klasse verwendet werden.
+Im aktuellen Zustand des Projektes werden Basisfunktionalitäten wie Nachrichtenaustausch und `Configuration` direkt per Objekt übergeben und von der `Loader` Klasse instanziiert. In den nächsten Schritten sollen nur noch die Plugins übergeben werden, die von der `Loader` Klasse initialisiert werden. Es werden jedoch nur Interfaces übergeben um eine lose Kopplung zu gewährleisten und nicht von konkreten Implementierung wie beispielsweise der PluginFactory abhängig zu sein.
 
