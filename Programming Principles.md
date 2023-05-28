@@ -4,6 +4,13 @@ Programming Principles
 SOLID
 -----
 
+- **S** - Supercode, der offen ist für Erweiterungen.
+- **O** - Oma, die keine Angst vor Änderungen hat.
+- **L** - Lachendes Interface, das sich nicht ernst nimmt.
+- **I** - Inversion of Control: Wenn du denkst, du hast die Kontrolle, aber es ist nur ein IoC-Container.
+- **D** - Dependency Injection: Die Kunst, Abhängigkeiten in deine Code-Party einzuladen.
+
+
 ### Single Responsibility Principle
 
 Nach dem Single Responsibility Principle soll eine Klasse nicht zu viele Verantwortlichkeiten aufweisen.
@@ -67,6 +74,8 @@ class ConfigTree{
 
 ### Open-Closed Principle
 
+![Alt](/images/open-closed.png)
+
 Durch das 'IPlugin' Interface im Kernteil unserer Anwendung wird das Open-Closed Principle umgesetzt.
 Da das 'IPlugin' Interface die load Methode bereitstellt, die von jedem Kernplugin implementiert wird. Durch die Implementierung der Load Methode in jedem Kernplugin, wird sichergestellt dass jedes Plugin seine eigene Initialisierung durchführen kann, ohne dass bestehender Code der 'Loader' oder 'Core' Klasse verändert wird.
 
@@ -92,7 +101,7 @@ Wird die Load Methode aufgerufen initialisiert sich jedes Kernplugin selbst mit 
 
 ### Liskov Substitution Principle
 
-In der `Configuration`Klassenhierachie, die bereits in [Klasse Configuration](#klasse-configuration) beschrieben wurde wird das Liskovo Substituion Principle umgesetzt. Der Commit in der das Liskov Substitution Principle umgesetzt wurde ist der gleiche wie der Commit in dem das Single
+In der `Configuration`Klassenhierachie, die bereits in [Klasse Configuration](#klasse-configuration) beschrieben wurde, wird das Liskovo Substituion Principle umgesetzt. Der Commit in der das Liskov Substitution Principle umgesetzt wurde ist der gleiche wie der Commit in dem das Single Responsibility Principle umgesetzt wurde.
 
 Die Klassen `ConfigMap` und `ConfigKey` erben von der Klasse `ConfigTree`. Die einzelnen Klassen haben dabei folgende Funktion.
 
@@ -114,11 +123,13 @@ Desweiteren wird das Inversion of Control (IoC) Muster verwendet.
 
 #### Abhängikeit von abstrakten Schnittstellen
 
-Anstatt Abhängigkeiten zu Implementierungen einer Klasse zu haben, hat die Klasse Core nur Abhängigkeiten zu abstrakten Schnittstellen um das Dependency Inversion Principle umzusetzen.
+Anstatt Abhängigkeiten zu Implementierungen einer Klasse zu haben, hat die Klasse [Core](https://github.com/DerBurri/smarthome-bridge/commit/6a3570be04b17379ddcd349504a7fa4352c172f1#diff-5af001c8aa241046a0047be323eca831b886b2ff2d1160a6e24c2a1b10dc6ef4) nur Abhängigkeiten zu abstrakten Schnittstellen um das Dependency Inversion Principle umzusetzen.
 
 Die Klasse Core hat eine Abhängigkeit von der abstrakten Schnittstelle IConfiguration. Statt direkt eine konkrete Implementierung von IConfiguration zu instanziieren, wird die konkrete Implementierung über den Konstruktor als Abhängigkeit übergeben. Dadurch hängt Core nicht von einer spezifischen Implementierung ab, sondern von der abstrakten Schnittstelle.
 Die Klasse Core hat auch eine Abhängigkeit von der abstrakten Schnittstelle IPluginFactory. Auch hier wird die konkrete Implementierung über den Konstruktor als Abhängigkeit übergeben, anstatt direkt eine spezifische Implementierung zu instanziieren.
 Die Klasse Core hat ebenfalls Abhängigkeiten von den abstrakten Schnittstellen IPublisher und IReceiver. Auch hier werden die konkreten Implementierungen über den Konstruktor als Abhängigkeiten übergeben.
+
+Die Abhängigkeit von abstrakten Schnittstellen wird auch in beide Richtungen verwendet, durch die Implementierung des ICore Interfaces kann die Core auch von anderen Plugin Loadern verwendet werden.
 
 ```mermaid
 classDiagram
