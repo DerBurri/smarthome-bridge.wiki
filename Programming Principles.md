@@ -9,7 +9,7 @@ SOLID
 Nach dem Single Responsibility Principle soll eine Klasse nicht zu viele Verantwortlichkeiten aufweisen.
 
 
-In unserem Programmentwurf wurde das Single Responsibility Principle in Commit [Configuration Commit](741bc5e5bccf22525ae1ef67f4d1b8da208c490b) in der Klasse Configuration umgesetzt.
+In unserem Programmentwurf wurde das Single Responsibility Principle in Commit [Configuration Commit](https://github.com/DerBurri/smarthome-bridge/commit/741bc5e5bccf22525ae1ef67f4d1b8da208c490b) in der Klasse Configuration umgesetzt.
 
 Jede Klasse der Configuration Architektur hat eine oder höchstens 2 Funktionen.
 
@@ -67,17 +67,29 @@ class ConfigTree{
 
 ### Open-Closed Principle
 
-Nach dem Open-Closed Prinziple
+Durch das 'IPlugin' Interface im Kernteil unserer Anwendung wird das Open-Closed Principle umgesetzt.
+Da das 'IPlugin' Interface die load Methode bereitstellt, die von jedem Kernplugin implementiert wird. Durch die Implementierung der Load Methode in jedem Kernplugin, wird sichergestellt dass jedes Plugin seine eigene Initialisierung durchführen kann, ohne dass bestehender Code der 'Loader' oder 'Core' Klasse verändert wird.
 
 ```java
 
-function test()
+package pluginmanager;
+
+
+public interface IPlugin {
+
+    void load(ICore core);
+
+    void unload();
+
+    void receiveNotification(String message);
+
+    String getName();
+
+}
 ```
+
+Wird die Load Methode aufgerufen initialisiert sich jedes Kernplugin selbst mit einer angepassten Loadmethode.
 
 ### Liskov Substitution Principle
 
-
-
-
-
-
+In der `Configuration`Klassenhierachie, die bereits in [Klasse Configuration](#klasse-configuration) beschrieben wurde wird das Liskovo Substituion Principle umgesetzt.
