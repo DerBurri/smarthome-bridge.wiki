@@ -8,6 +8,10 @@ Da die Plugins trotzdem geladen und instanziiert werden, wurde ein Plugin `Loade
 
 Der Core hat durch das `IPlugin` Interface keine Abhängigkeiten an andere Programmteile.
 
+Die Plugins die mithilfe des `IPlugin` Interface erweitern die Funktionalität des Kerns um eine spezifische Funktion. Über diese Art von "Kernplugins" sollen dann Funktionalitäten wie die Schnittstellen zu verschiedenen Smarthome Systemen, Persistenzplugins, Dashboards, etc hinzufügt werden.
+
+Durch die dynamisc
+
 
 ### Minecraft-Smarthome
 
