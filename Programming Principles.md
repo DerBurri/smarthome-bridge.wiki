@@ -9,12 +9,12 @@ SOLID
 Nach dem Single Responsibility Principle soll eine Klasse nicht zu viele Verantwortlichkeiten aufweisen.
 
 
-In unserem Programmentwurf wurde das Single Responsibility Principle in Commit 741bc5e5bccf22525ae1ef67f4d1b8da208c490b in der Klasse Configuration umgesetzt.
+In unserem Programmentwurf wurde das Single Responsibility Principle in Commit [Configuration Commit](741bc5e5bccf22525ae1ef67f4d1b8da208c490b) in der Klasse Configuration umgesetzt.
 
 Jede Klasse der Configuration Architektur hat eine oder höchstens 2 Funktionen.
 
 
-### Klasse Configuration
+#### Klasse Configuration
 
 Das Klassenkonstrukt um Configuration ist in mehrere Subklassen aufgebaut, die alle einzelne Aufgaben übernehmen.
 
@@ -46,10 +46,14 @@ class ConfigTree{
 }
 
 class Configuration{  
+    +configPath:File
 }
 
 class IConfiguration{
     <<interface>>
+    +getConfiguration()
+    +setConfigKey(key:String, value:String)
+    +getConfigKey()
 }
 
 class ConfigMap{
