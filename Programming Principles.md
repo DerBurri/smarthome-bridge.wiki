@@ -103,3 +103,65 @@ Die Klassen `ConfigMap` und `ConfigKey` erben von der Klasse `ConfigTree`. Die e
 3. Abgeleitete Klasse ConfigKey: Die Klasse ConfigKey erweitert ebenfalls die Basisklasse ConfigTree. Sie repräsentiert einen einzelnen Konfigurationsschlüssel mit einem Wert.
 
 Zusammenfassend lässt sich sagen, dass das gezeigte Codebeispiel das Liskov-Substitutionsprinzip einhält, da die abgeleiteten Klassen die Verträge der Basisklasse einhalten und deren Funktionen erweitern, ohne das erwartete Verhalten zu ändern.
+
+
+### Dependency Inversion principle
+
+Das Dependency Inversion Principle wird im Kernteil des Porgammes durch die Verwendung von Interfaces durchgesetzt. 
+
+Desweiteren wird das Inversion of Control (IoC) Muster verwendet.
+
+#### Abhängikeit von abstrakten Schnittstellen
+
+Anstatt Abhängigkeiten zu Implementierungen einer Klasse zu haben, hat die Klasse Core nur Abhängigkeiten zu abstrakten Schnittstellen um das Dependency Inversion Principle umzusetzen.
+
+
+Die Klasse Core hat eine Abhängigkeit von der abstrakten Schnittstelle IConfiguration. Statt direkt eine konkrete Implementierung von IConfiguration zu instanziieren, wird die konkrete Implementierung über den Konstruktor als Abhängigkeit übergeben. Dadurch hängt Core nicht von einer spezifischen Implementierung ab, sondern von der abstrakten Schnittstelle.
+Die Klasse Core hat auch eine Abhängigkeit von der abstrakten Schnittstelle IPluginFactory. Auch hier wird die konkrete Implementierung über den Konstruktor als Abhängigkeit übergeben, anstatt direkt eine spezifische Implementierung zu instanziieren.
+Die Klasse Core hat ebenfalls Abhängigkeiten von den abstrakten Schnittstellen IPublisher und IReceiver. Auch hier werden die konkreten Implementierungen über den Konstruktor als Abhängigkeiten übergeben.
+
+```mermaid
+classDiagram
+    class Core {
+        + IConfiguration configuration
+        + List<IPlugin> loadedPlugins
+        + IPublisher publisher
+        + IReceiver receiver
+        + IPluginFactory pluginFactory
+        + ApplicationState appState
+        --
+        + Core(plugins, pluginFactory, configuration, initialState, publisher, receiver)
+        + getConfiguration()
+        + run()
+        + getCore()
+        + setState(state)
+        + getState()
+        + getPublisher()
+    }
+    interface IConfiguration
+    interface IPlugin
+    interface IPluginFactory
+    interface IPublisher
+    interface IReceiver
+    Core --|> IConfiguration
+    Core --|> IPlugin
+    Core --|> IPluginFactory
+    Core --|> IPublisher
+    Core --|> IReceiver
+```
+
+#### Inversion of Control (IoC):
+
+Die Klasse Core nimmt die abhängigen Objekte 
+
+- `plugins`
+- `pluginFactory`
+- `configuration`
+- `publisher`
+- `receiver`
+
+im Konstruktor entgegen. Dadurch wird die Kontrolle über die Erstellung und Bereitstellung dieser Objekte an den aufrufenden Code (den sogenannten "Inversion of Control Container" oder "IoC Container") übergeben.
+Durch die Verwendung eines IoC Containers wird die Erstellung der abhängigen Objekte zentralisiert und die Abhängigkeiten zwischen den Komponenten des Systems werden entkoppelt. Dadurch wird die Flexibilität, Erweiterbarkeit und Austauschbarkeit des Systems verbessert.
+Der Inversion of Control Container ist im Falle des Kernteils des Smarthome Bridge Projektes die `Loader` Klasse. Sie stellt die Objekte bereit, die in der Core Klasse verwendet werden.
+Im aktuellen Zustand des Projektes werden Basisfunktionalitäten wie Nachrichtenaustausch und Configuration direkt per Objekt übergeben und von der Loader Klasse instanziiert. In den nächsten Schritten sollen nur noch die Plugins übergeben werden, die von der Loader Klasse initialisiert werden. Es werden jedoch nur Interfaces übergeben um eine lose Kopplung zu gewährleisten und nicht von konkreten Implementierung beispielsweise der PluginFactory abhängig zu sein.
+
