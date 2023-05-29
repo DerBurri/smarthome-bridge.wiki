@@ -175,3 +175,12 @@ Durch die Verwendung eines IoC Containers wird die Erstellung der abhängigen Ob
 Die `Loader` Klasse stellt die Objekte bereit, die in der `Core` Klasse verwendet werden.
 Im aktuellen Zustand des Projektes werden Basisfunktionalitäten wie Nachrichtenaustausch und `Configuration` direkt per Objekt übergeben und von der `Loader` Klasse instanziiert. In den nächsten Schritten sollen nur noch die Plugins übergeben werden, die von der `Loader` Klasse initialisiert werden. Es werden jedoch nur Interfaces übergeben um eine lose Kopplung zu gewährleisten und nicht von konkreten Implementierung wie beispielsweise der PluginFactory abhängig zu sein.
 
+## GRASP
+
+### Lose Kopplung
+
+Lose Kopplung wird unter anderem durch die Anwendung des Liskov Substitution Principle, Interface Segregation Principle und Dependency Inversion principle sowie den Aufbau nach der Clean Architecture umgesetzt.
+
+### Hohe Kohäsion
+
+Hohe Kohäsion wird unter anderem durch die Anwendung des Single Responsibility Principle umgesetzt. Das Projekt ist in viele Klassen aufgeteilt, die meist nur eine Verantwortung haben.
