@@ -184,3 +184,11 @@ Lose Kopplung wird unter anderem durch die Anwendung des Liskov Substitution Pri
 ### Hohe Kohäsion
 
 Hohe Kohäsion wird unter anderem durch die Anwendung des Single Responsibility Principle umgesetzt. Das Projekt ist in viele Klassen aufgeteilt, die meist nur eine Verantwortung haben.
+
+## DRY
+
+Das DRY-Prinzip wurde woimmer möglich umgesetzt, indem mit verschiedenen Mechaniken wie der Clean Architecture, Design Patterns oder der Anwendung der anderen, konkreteren Programming Principles eine lose Kopplung erreicht und damit ein Aufrufen bereits bestehenden Codes aus einem anderen Kontext ermöglicht wurde.
+
+## DRY
+
+Das DRY-Prinzip wurde woimmer möglich umgesetzt, indem mit verschiedenen Mechaniken wie der Clean Architecture, Design Patterns oder der Anwendung der anderen, konkreteren Programming Principles eine lose Kopplung erreicht und damit ein Aufrufen bereits bestehenden Codes aus einem anderen Kontext ermöglicht wurde.
