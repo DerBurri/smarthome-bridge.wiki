@@ -16,8 +16,6 @@ Um die Einhaltung einiger dieser Regeln sicherzustellen, wurden [Testfälle](htt
 
 Aktuell existieren nur Tests mit digitalen Zuständen. Dabei werden Regel 1 und 3 von vier Tests (2 für je zwei Richtungen) behandelt. Außerdem werden die direkten Nachbarn der Signalstärke 0 und 15, nämlich 1 und 14 sowie ein Wert dazwischen getestet. Dass Regel 4 stimmt, wird also nur angenommen. Basierend auf dieser Annahme lässt sich jedoch die Einhaltung von Regel 2 schlussfolgern, da durch die Prüfung der direkten Nachbarn von 0 und 15 kein Zustand, der wie 0 nicht dazwischen liegt, mehr erreicht werden kann.
 
-Die Tests sind automatisiert. Das bedeutet, dass sie im normalen Build Prozess mitausgeführt werden und dieser abgebrochen wird, falls mindestens ein Test fehlschlägt.
-
 ## Mocking
 
 Zum Hinzufügen und Entfernen von Geräten im Minecraft Smarthome werden Befehle verwendet, die im Spielchat eingegeben werden. Das Interface [MinecraftCommandArgumentParser](https://github.com/DerBurri/smarthome-bridge/blob/6dbafa207e9141ad31b06d72cb8b90a2fe7a3210/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/control/MinecraftCommandArgumentParser.java), das von der Klasse [SadMinecraftCommandArgumentParser](https://github.com/DerBurri/smarthome-bridge/blob/6dbafa207e9141ad31b06d72cb8b90a2fe7a3210/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/control/SadMinecraftCommandArgumentParser.java) implementiert wird, stellt Methoden zur Konvertierung der Argumente des Befehls zu intern verwendeten Datentypen zur Verfügung. In [SadMinecraftCommandArgumentParserTest](https://github.com/DerBurri/smarthome-bridge/blob/6dbafa207e9141ad31b06d72cb8b90a2fe7a3210/plugins/minecraft-plugin/minecraft_adapter/src/test/java/home/smart/minecraft_plugin/minecraft_adapter/control/SadMinecraftCommandArgumentParserTest.java) wird diese Implementierung getestet. Zur Instantiierung des Parsers werden eine [BlockIdentifierFactory](https://github.com/DerBurri/smarthome-bridge/blob/6dbafa207e9141ad31b06d72cb8b90a2fe7a3210/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/api/implement/BlockIdentifierFactory.java) und eine [WorldIdentifierFactory](https://github.com/DerBurri/smarthome-bridge/blob/6dbafa207e9141ad31b06d72cb8b90a2fe7a3210/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/api/implement/WorldIdentifierFactory.java) per Dependency Injection benötigt. Beim Aufruf der Methode `extractBlockIdentifier` wird außerdem eine [MinecraftCommandSource](https://github.com/DerBurri/smarthome-bridge/blob/6dbafa207e9141ad31b06d72cb8b90a2fe7a3210/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/api/implement/MinecraftCommandSource.java) als Parameter erwartet. Zum Testen müssen diese Objekte gemockt werden. Diese drei Interfaces werden daher von drei handgeschriebenen Dummy-Klassen in der Test-Klasse implementiert.
@@ -25,3 +23,56 @@ Zum Hinzufügen und Entfernen von Geräten im Minecraft Smarthome werden Befehle
 Mit der Methode `getWorldIdentifier` in MinecraftCommandSource kann (durch Prüfung des Optional) erkannt werden, ob der Absender implizit eine Minecraft-Welt spezifiziert (z.B. da er sich darin aufhält). Dies ist der Fall bei Spielern, die einen Befehl ausführen, nicht aber wenn der Befehl von der Server-Konsole kommt. In diesem Fall wird die Angabe der Welt, ein sonst optionaler Parameter des Befehls zum Hinzufügen von Geräten, obligatorisch. Entsprechend gibt es zwei Methoden `getDummyCommandSourceNotInAWorld` und `getDummyCommandSourceInWorldy` in der Test-Klasse, die Mock-Objekte erzeugen, die vorgeben, in einer Welt zu sein oder eben nicht.
 
 Die beiden anderen Dummy-Klassen sind ähnlich umgesetzt und ahmen das Verhalten nach, von dem bei den wirklichen Klassen (die hier ja nicht getestet werden sollen) ausgegangen wird.
+
+## Einhaltung der ATRIP-Regeln
+
+### Automatic
+
+Die Tests sind automatisiert. Das bedeutet, dass sie im normalen Build Prozess mitausgeführt werden und dieser abgebrochen wird, falls mindestens ein Test fehlschlägt. Selbst ohne Vorwissen des Programmierers zieht ein Build nach einer potentiellen Änderung am Code somit ein Durchlaufen aller Tests nach sich, das nur im Fehlerfall "meckert".
+
+### Thorough
+
+Die Tests sind nicht wirklich gründlich, da nur für wenig Code Tests geschrieben wurden. Die Funktionalitäten, die getestet wurden, sind dafür gründlich getestet. In der Beschreibung der geschriebenen Tests und im Abschnitt Test Coverage wird näher darauf eingegangen.
+
+### Repeatable
+
+Die Tests sind wiederholbar. Nach dem Durchlauf der Tests sind keine Zustände verändert worden, somit wird kein Einfluss auf zukünftige Testdurchläufe genommen. Die Tests sind außerdem unabhängig von Zeit und Zufall.
+
+### Independent
+
+Die Tests sind unabhängig voneinander, da alle benötigten Startzustände in jedem Test erneut hergestellt und nicht von bereits gelaufenen Tests wiederverwendet werden.
+
+### Professional
+
+Die Tests sind nach größtenteils simpel gehalten. Die Methoden und Dummy-Klassen bei den Tests mit Mocking verbergen ein Stück weit Komplexität. Dabei wurde jedoch versucht, sprechende Namen für Methoden und auch Konstanten zu wählen, sodass ein Verständnis des Test-Codes möglichst leicht fällt. Die Auslagerung wurde als sinnvoll erachtet, da sonst viel Code wiederholt werden müsste und ein nachträgliches Ändern der Anforderungen und damit auch der Tests wesentlich aufwändiger würde.
+
+## Test Coverage
+
+Da die Tests leider nur nachträglich erstellt wurden, um den Anforderungen der Prüfungsleistung zu entsprechen, ist die Test Coverage nicht sehr hoch.
+
+Die Test Coverage der Smarthome Bridge und des Minecraft Smarthomes wurde zunächst einzeln mit dem jacoco-maven-plugin berechnet.
+
+Zunächst die Ergebnisse für das Minecraft Smarthome:
+
+![Test Coverage](images/Minecraft Smarthome Test Coverage.png)
+
+Die Test Coverage nach Statements beträgt also 6%, die Coverage nach Verzweigungen 8%.
+
+Da die Tests nicht gleichmäßig über die Codebasis verteilt sind, sondern stattdessen nur zwei Klassen getestet wurden, ist auch die Coverage für diese beiden Klassen von Interesse. Zum einen für SadCurrentConverter:
+
+![Test Coverage SadCurrentConverter](images/Minecraft%20Smarthome%20Test%20Coverage%20SadCurrentConverter.png)
+
+Und außerdem SadMinecraftCommandArgumentParser:
+
+![Test Coverage SadMinecraftCommandArgumentParser](images/Minecraft%20Smarthome%20Test%20Coverage%20SadMinecraftCommandArgumentParser.png)
+
+Sämtliche missed Instructions und Branches betreffen hier ausschließlich Fehlerbehandlung des zu testenden Codes.
+
+```java
+int to = (int) Math.round(convertInternal(from, maxFrom, maxTo));
+if (to < 1 || maxTo < to) {
+    throw new PluginException("We have verkackt");
+}
+```
+
+Eine Verzweigung insbesondere soll nie ausgeführt werden und weist im Fall, dass sie betreten wird, nur darauf hin, dass der Code direkt davor nicht korrekt arbeitet. Sie ist sogesehen ein Laufzeit-Test und sollte daher eher in den Unit Tests sein oder zumindest mit einem ein `assert`- und kein `if`-Statement sein.
