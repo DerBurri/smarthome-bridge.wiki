@@ -1,5 +1,7 @@
 # Tests
 
+### CurrentConverter
+
 Das Interface [CurrentConverter](https://github.com/DerBurri/smarthome-bridge/blob/6dbafa207e9141ad31b06d72cb8b90a2fe7a3210/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/util/CurrentConverter.java) (Implementierung in [SadCurrentConverter](https://github.com/DerBurri/smarthome-bridge/blob/6dbafa207e9141ad31b06d72cb8b90a2fe7a3210/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/util/SadCurrentConverter.java)) stellt Methoden zur Verfügung, die zur Konvertierung digitaler oder analoger Werte anderer Smarthome-Systeme in Minecraft Redstone-Signalstärke (ein ganzzahliger Wert von 0 bis 15) und zurück genutzt werden können. Die Werte anderer Systeme (nachfolgend "Zustand") sind natürliche Zahlen mit angegebener Obergrenze.
 
 Dabei sollen folgende Regeln eingehalten werden:
@@ -15,6 +17,19 @@ Dabei sollen folgende Regeln eingehalten werden:
 Um die Einhaltung einiger dieser Regeln sicherzustellen, wurden [Testfälle](https://github.com/DerBurri/smarthome-bridge/blob/6dbafa207e9141ad31b06d72cb8b90a2fe7a3210/plugins/minecraft-plugin/minecraft_adapter/src/test/java/home/smart/minecraft_plugin/minecraft_adapter/util/SadCurrentConverterTest.java) geschrieben. Zunächst exisitieren verschiedene Tests, die das Übergeben ungültiger Werte (z.B. negative Werte oder Signalstärken über 15) sowie ungültiger Kombinationen von Werten (ein Zustand, der über dem angegebenen Limit liegt) testen. In diesem Fall wird das Werfen einer Exception erwartet.
 
 Aktuell existieren nur Tests mit digitalen Zuständen. Dabei werden Regel 1 und 3 von vier Tests (2 für je zwei Richtungen) behandelt. Außerdem werden die direkten Nachbarn der Signalstärke 0 und 15, nämlich 1 und 14 sowie ein Wert dazwischen getestet. Dass Regel 4 stimmt, wird also nur angenommen. Basierend auf dieser Annahme lässt sich jedoch die Einhaltung von Regel 2 schlussfolgern, da durch die Prüfung der direkten Nachbarn von 0 und 15 kein Zustand, der wie 0 nicht dazwischen liegt, mehr erreicht werden kann.
+
+### Plugin Factory
+
+Die [PluginFactory](https://github.com/DerBurri/smarthome-bridge/commit/1829c3d083115c21a36a4c58ef0a75d970d97d89#diff-540f3577cd003d73c4ce87986dec9b8a9904fc15f3dcda31d84c8c4639adaa58) die im Bridge Programmteil verwendet wird soll nur Instanzen der Plugins instanziieren, wenn sie das IPlugin Interface implementieren. Die [PluginFactory](https://github.com/DerBurri/smarthome-bridge/commit/1829c3d083115c21a36a4c58ef0a75d970d97d89#diff-540f3577cd003d73c4ce87986dec9b8a9904fc15f3dcda31d84c8c4639adaa58) prüft ob die Klasse dem Interface IPlugin zuordenbar ist.
+Wenn sie zuordenbar ist wird eine Instanz der Klasse erstellt.
+Um zu testen, ob die `createPlugin`Methode der [PluginFactory](https://github.com/DerBurri/smarthome-bridge/commit/1829c3d083115c21a36a4c58ef0a75d970d97d89#diff-540f3577cd003d73c4ce87986dec9b8a9904fc15f3dcda31d84c8c4639adaa58) das erwünschte Verhalten zeigt,  wurde in [PluginFactoryTest](https://github.com/DerBurri/smarthome-bridge/commit/1829c3d083115c21a36a4c58ef0a75d970d97d89#diff-4c9035114c31fdbb145bd32c432ac416679a30a6fc3d37a552c604efc763e461) diese Implementierung der  [PluginFactory](https://github.com/DerBurri/smarthome-bridge/commit/1829c3d083115c21a36a4c58ef0a75d970d97d89#diff-540f3577cd003d73c4ce87986dec9b8a9904fc15f3dcda31d84c8c4639adaa58) mit Unit Tests getestet.
+
+Dabei wurden 2 Testäflle definiert:
+
+ - `createPlugin` mit inkorrekter Klasse aufgerufen
+ - `createPlugin`mit korrekter Klasse aufgerufen
+
+
 
 ## Mocking
 

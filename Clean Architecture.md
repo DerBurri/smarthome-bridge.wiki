@@ -14,8 +14,7 @@ Jedes Plugin erweitert um Features. Features sind einzelne Funktionen die Plugin
 Beispielsweise muss ein `Frontend` Plugin wissen woher es seine Informationen bekommt. Dazu muss das SmartHomeAnbindungsPlugin ein CoreFeature registrieren. Für diesen Zweck können die Plugins das [ICoreFeatureProvider](https://github.com/DerBurri/smarthome-bridge/commit/6a3570be04b17379ddcd349504a7fa4352c172f1#diff-7d99896124c54056c9fbe4661ef58d9e2b703dc76db0a324fa3823fd52f6133d) Interface des Kerns verwenden. Damit werden die Features registriert und dem Kern bekannt gemacht. Andere Plugins können über die `getCoreFeatures` Methode die Features holen.
 Die Plugins implementieren einfach für jedes Feature das registriert werden soll das [ICoreFeature](https://github.com/DerBurri/smarthome-bridge/commit/4041715703895e595cb5292f1c050fdc3f739eab#diff-5f869e4e697c7cd57b0d32d757eebdfe162325c4c0eb6e1a6c6bb0d497c9a026) Interface und registrieren das Feature mittels `registerFeature` des [ICoreFeatureProvider](https://github.com/DerBurri/smarthome-bridge/commit/6a3570be04b17379ddcd349504a7fa4352c172f1#diff-7d99896124c54056c9fbe4661ef58d9e2b703dc76db0a324fa3823fd52f6133d) Interfaces. Andere Plugins können diese Features dann über den [ICoreFeatureProvider](https://github.com/DerBurri/smarthome-bridge/commit/6a3570be04b17379ddcd349504a7fa4352c172f1#diff-7d99896124c54056c9fbe4661ef58d9e2b703dc76db0a324fa3823fd52f6133d) verwenden. 
 
-Diese Plugin Architektur wird in den nächsten Schritten verwendet, das Minecraft-Smarthome Plugin anzubinden. 
-
+Diese Plugin Architektur soll in den nächsten Schritten der Entiwcklung verwendet, das Minecraft-Smarthome Plugin anzubinden. Leider sind wir noch nicht soweit gekommen. Die Grundsteine dafür wurden jedoch gelegt.
 
 
 ### Minecraft-Smarthome
