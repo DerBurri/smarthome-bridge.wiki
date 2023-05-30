@@ -84,18 +84,18 @@ Die Test Coverage der Smarthome Bridge und des Minecraft Smarthomes wurde zunäc
 
 Zunächst die Ergebnisse für das Minecraft Smarthome:
 ### Minecraft-Smarthome
-![TestCoverage](images/Minecraft%20Smarthome%20Test%20Coverage.png)
+![TestCoverage](./images/Minecraft-Smarthome-Test-Coverage.png)
 
 
 Die Test Coverage nach Statements beträgt also 6%, die Coverage nach Verzweigungen 8%.
 
 Da die Tests nicht gleichmäßig über die Codebasis verteilt sind, sondern stattdessen nur zwei Klassen getestet wurden, ist auch die Coverage für diese beiden Klassen von Interesse. Zum einen für SadCurrentConverter:
 
-![Test Coverage SadCurrentConverter](images/Minecraft%20Smarthome%20Test%20Coverage%20SadCurrentConverter.png)
+![Test Coverage SadCurrentConverter](images/Minecraft-Smarthome-Test-Coverage-SadCurrentConverter.png)
 
 Und außerdem SadMinecraftCommandArgumentParser:
 
-![Test Coverage SadMinecraftCommandArgumentParser](images/Minecraft%20Smarthome%20Test%20Coverage%20SadMinecraftCommandArgumentParser.png)
+![Test Coverage SadMinecraftCommandArgumentParser](images/Minecraft-Smarthome-Test-Coverage-SadMinecraftCommandArgumentParser.png)
 
 Sämtliche missed Instructions und Branches betreffen hier ausschließlich Fehlerbehandlung des zu testenden Codes.
 
@@ -120,11 +120,11 @@ Dies wird ersichtlich wenn ein genauerer Blick auf die Test Coverage geworfen wi
 
 Hier die aufgeschlüsselten Felder der Test Coverage:
 
-![TestCoverageOverview](images/Smarthome-Bridge%20Test%20Coverage%20Overview.png)
+![TestCoverageOverview](images/Smarthome-Bridge-Test-Coverage-Overview.png)
 
 Hier wird ersichtlich, dass noch viele Klassen ungetestet sind. Die Core Klasse im Start Package ist jedoch schon gut von den Tests abgedekt.
 
-![TestCoverageStart](images/Smarthome-Bridge%20Test%20Start.png)
+![TestCoverageStart](images/Smarthome-Bridge-Test-Start.png)
 
 Die Coverage ist ein guter Indiz für Code Teile die noch nicht von Tests abgedeckt werden. Um die Testabdeckung zu verbessern, sollten für die noch ungestesteten Klassen entsprechende Tests geschrieben werden. Damit kann sichergestellt werden, das ihr Verhalten korrekt ist.
 
