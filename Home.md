@@ -21,44 +21,51 @@ Eine Smarthome Bridge, ermöglicht es verschiedene Smarthome Systeme unterschied
 Die Anwendung wird in mehrere unabhängig lauffähige Teile getrennt. Die unabhängigen Module werden mittels eines Buildsystems unabhängig voneinander verwaltet. Dazu verwenden wir das Buildsystem Maven für Java.
 
 
-### Kernteil
+### Kernteil (Bridge)
 Der Kernteil übernimmt die Kommunikation und Verwaltung der einzelnen Systeme.
 Er verwaltet eine Konfiguration und kennt alle Geräte. Übernimmt die Kommunikation und die Transformation der Nachrichten für die einzelnen Smarthome Systeme die mit der SmartHome Bridge angesprochen werden.
 
 Um die Funktionalität des Kerns unabhängiger von Drittbibliotheken zu gestalten, wurde mithilfe der Clean Architecture eine Plugin mit einheitlicher Schnittstelle geschaffen.
 
 Neue Features für die Bridge können somit als Plugin angebunden werden.
+Im folgenden Klassendiagramm ist der Entwurf ersichtlich, den wir uns für den Kernteil überlegt haben. Das Tool ist noch lange nicht fertig und braucht noch sehr viel Arbeit. Die grundlegenden Strukturen zur Anbindung sind jedoch bereits implementiert und in folgendem Diagramm ersichtlich.
 
 
 ```mermaid
+%%{init: {'theme':'forest'}}%%
 classDiagram
 
-Loader --> "1" Core : creates
-Loader ..> ICore : communicates
+Loader --> "1" Core : creates and injects plugins to core
 Loader --> "1" Plugin1 : creates
-Loader --> Plugin2 : creates
-Core  --> "0..n" IPlugin : communicates
-Core ..|> ICore : implements
-Core ..|> IAppState: implements
-Core ..> IAppState
+Loader --> "1" Plugin2 : creates
 
-EventPublisher ..> EventReceiver : sendsMessages
-IAppState -- ApplicationState 
-Plugin1 ..|> IPlugin : implements
-Plugin1 --> Receiver
-Plugin1 --> EventPublisher
-Plugin2 ..|> IPlugin : implements
-EventReceiver ..|> IReceiver
-EventPublisher --|> IPublisher
-Plugin2 --> IPublisher
-Plugin2 --> IReceiver
+Core ..|> ICore : implements
+Core  --> "0..n" IPlugin : communicates
+Core ..|> ICoreFeatureProvider : implements
+Core ..|> IAppState: implements
+
+
+EventPublisher --|> IReceiver : sends Messages
+EventPublisher ..|> ICoreFeature : implements
 EventPublisher ..|> IPublisher : implements
 EventReceiver ..|> IReceiver : implements
+EventReceiver ..|> ICoreFeature :implements
 
+ICoreFeature --> ICoreFeatureProvider : registers at
+IAppState -- ApplicationState 
+Plugin1 ..|> IPlugin : implements
+Plugin1 --> EventReceiver : creates
+Plugin1 --> EventPublisher : creates
+Plugin2 ..|> IPlugin : implements
+Plugin2 --> Configuration : creates
+Configuration ..|> IConfiguration : implements
+Configuration ..|> ICoreFeature : implements
 
 
 class Core{
- 
+  +loadedPlugins
+  +pluginFactory
+  +applicationState : IAppState
 }
 
 class ICore{
@@ -74,6 +81,15 @@ class IAppState{
     +getState() : ApplicationState
 }
 
+class ICoreFeature{
+  <<interface>>
+}
+
+class ICoreFeatureProvider{
+  <<interface>>
+  +registerFeature(ICoreFeature feature)
+  +unregisterFeature(ICoreFeature feature)
+}
 class ApplicationState{
     <<enumeration>>
     
@@ -89,13 +105,20 @@ class Loader {
 }
 
 class IPublisher {
-+dummy()
++sendMessage(String message, IReceiver recipient)
 }
 
 class IReceiver {
   +dummy()
 }
+
 ```
+
+<style>
+    #L-C-D .arrowheadPath {
+         fill:red !important;
+    }
+</style>
 
 ### Minecraft-Plugin
 
