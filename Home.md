@@ -1,11 +1,5 @@
 # Advanced Software Engineering Smarthome Bridge
 
-- [Advanced Software Engineering Smarthome Bridge](#advanced-software-engineering-smarthome-bridge)
-  - [Authors](#authors)
-- [Einleitung](#einleitung)
-  - [Software Design Core](#software-design-core)
-    - [Kernteil](#kernteil)
-    - [Minecraft-Plugin](#minecraft-plugin)
 
 ## Authors
 
@@ -28,7 +22,7 @@ Er verwaltet eine Konfiguration und kennt alle Geräte. Übernimmt die Kommunika
 Um die Funktionalität des Kerns unabhängiger von Drittbibliotheken zu gestalten, wurde mithilfe der Clean Architecture eine Plugin mit einheitlicher Schnittstelle geschaffen.
 
 Neue Features für die Bridge können somit als Plugin angebunden werden.
-Im folgenden Klassendiagramm ist der Entwurf ersichtlich, den wir uns für den Kernteil überlegt haben. Das Tool ist noch lange nicht fertig und braucht noch sehr viel Arbeit. Die grundlegenden Strukturen zur Anbindung sind jedoch bereits implementiert und in folgendem Diagramm ersichtlich.
+Im folgenden Klassendiagramm ist der Entwurf ersichtlich, den wir uns für die Bridge überlegt haben. Das Tool ist noch lange nicht fertig und braucht noch sehr viel Arbeit. Die grundlegenden Strukturen zur Anbindung sind jedoch bereits implementiert und in folgendem Diagramm ersichtlich. Im momentanen Zustand im [Repo](https://github.com/DerBurri/smarthome-bridge) ist diese Struktur auch noch nicht komplet umgesetzt geschweige den Vollständig. Zu Beginn des Projektes war ich der Ansicht es wäre sinnvoll einzelne `Plugins` wie die Configuration oder den EventPublisher als feste Bestandteile des Kerns zu sehen. Um das System jedoch komplett modular zu halten, wollte ich jedoch versuchen alle Elemente lose an den Kern zu koppeln.
 
 
 ```mermaid
@@ -56,8 +50,11 @@ IAppState -- ApplicationState
 Plugin1 ..|> IPlugin : implements
 Plugin1 --> EventReceiver : creates
 Plugin1 --> EventPublisher : creates
+Plugin1 <-- ICoreFeatureProvider : getsFeatures
 Plugin2 ..|> IPlugin : implements
 Plugin2 --> Configuration : creates
+Plugin2 <-- ICoreFeatureProvider : getsFeatures
+
 Configuration ..|> IConfiguration : implements
 Configuration ..|> ICoreFeature : implements
 
@@ -83,6 +80,8 @@ class IAppState{
 
 class ICoreFeature{
   <<interface>>
+  +getName()
+  +execute()
 }
 
 class ICoreFeatureProvider{
@@ -109,7 +108,7 @@ class IPublisher {
 }
 
 class IReceiver {
-  +dummy()
+  +receive(String message)
 }
 
 ```
