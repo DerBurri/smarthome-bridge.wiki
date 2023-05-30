@@ -114,12 +114,6 @@ class IReceiver {
 
 ```
 
-<style>
-    #L-C-D .arrowheadPath {
-         fill:red !important;
-    }
-</style>
-
 ### Minecraft-Plugin
 
 Zunächst muss die folgende Aussage aus der Themenmitteilung berichtigt werden:
