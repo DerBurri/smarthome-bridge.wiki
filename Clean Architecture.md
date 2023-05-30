@@ -1,16 +1,21 @@
 ## Clean Architecture
 
-### Kernteil
+### Smarthome-Bridge
 
 Um die Clean Architecture im Kernteil zu ermöglichen wurde eine PluginArchitektur entwickelt. Der Kern hat keine Abhängigkeiten auf die jeweiligen Plugins. Er stellt ein IPlugin Interface bereit, was von den jeweiligen Plugins implementiert werden muss, damit Sie mit dem Kern kommunizieren können.
 So können sehr leicht Programmteile entfernt oder hinzugefügt werden ohne vorhandenen Source Code zu verletzen
-Da die Plugins trotzdem geladen und instanziiert werden, wurde ein Plugin `Loader` entwickelt, der mithilfe eines ClassLoaders die Plugin Klassen nachladen kann.
+Da die Plugins trotzdem geladen und instanziiert werden, wurde ein Plugin `Loader` entwickelt, der mithilfe eines ClassLoaders die Plugin Klassen nachladen kann. Es wurden Vorbereitungen getroffen um die Plugins später auch von JAR Dateien nachladen zu können. Damit soll es gewährleistet werden, dass Benutzer der Smarthome Bridge selbst Plugins Plugins mithilfe des `IPlugin` Interfaces entwickeln können. Diese Pluigins können dann einfach in einem Plugin Ordner abgelegt werden und werden dann beim Start automatisch geladen. 
 
 Der Core hat durch das `IPlugin` Interface keine Abhängigkeiten an andere Programmteile.
 
-Die Plugins die mithilfe des `IPlugin` Interface erweitern die Funktionalität des Kerns um eine spezifische Funktion. Über diese Art von "Kernplugins" sollen dann Funktionalitäten wie die Schnittstellen zu verschiedenen Smarthome Systemen, Persistenzplugins, Dashboards, etc hinzufügt werden.
+Die Plugins die das `IPlugin` Interface verwenden, erweitern die Funktionalität des Kerns um eine spezifische Funktion. Über diese Art von "Kernplugins" sollen dann Funktionalitäten wie die Schnittstellen zu verschiedenen Smarthome Systemen, Persistenzplugins, Dashboards, etc hinzufügt werden können.
 
-Durch die dynamisc
+Jedes Plugin erweitert um Features. Features sind einzelne Funktionen die Plugins anbieten. Die Plugins können einzelne Features am Kern registrieren. So kriegen auch andere Plugins mit welche Features vorhanden sind. 
+Beispielsweise muss ein `Frontend` Plugin wissen woher es seine Informationen bekommt. Dazu muss das SmartHomeAnbindungsPlugin ein CoreFeature registrieren. Für diesen Zweck können die Plugins das [ICoreFeatureProvider](https://github.com/DerBurri/smarthome-bridge/commit/6a3570be04b17379ddcd349504a7fa4352c172f1#diff-7d99896124c54056c9fbe4661ef58d9e2b703dc76db0a324fa3823fd52f6133d) Interface des Kerns verwenden. Damit werden die Features registriert und dem Kern bekannt gemacht. Andere Plugins können über die `getCoreFeatures` Methode die Features holen.
+Die Plugins implementieren einfach für jedes Feature das registriert werden soll das [ICoreFeature](https://github.com/DerBurri/smarthome-bridge/commit/4041715703895e595cb5292f1c050fdc3f739eab#diff-5f869e4e697c7cd57b0d32d757eebdfe162325c4c0eb6e1a6c6bb0d497c9a026) Interface und registrieren das Feature mittels `registerFeature` des [ICoreFeatureProvider](https://github.com/DerBurri/smarthome-bridge/commit/6a3570be04b17379ddcd349504a7fa4352c172f1#diff-7d99896124c54056c9fbe4661ef58d9e2b703dc76db0a324fa3823fd52f6133d) Interfaces. Andere Plugins können diese Features dann über den [ICoreFeatureProvider](https://github.com/DerBurri/smarthome-bridge/commit/6a3570be04b17379ddcd349504a7fa4352c172f1#diff-7d99896124c54056c9fbe4661ef58d9e2b703dc76db0a324fa3823fd52f6133d) verwenden. 
+
+Diese Plugin Architektur wird in den nächsten Schritten verwendet, das Minecraft-Smarthome Plugin anzubinden. 
+
 
 
 ### Minecraft-Smarthome
