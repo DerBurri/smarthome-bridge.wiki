@@ -2,7 +2,7 @@
 
 ### Smarthome-Bridge
 
-Um die Clean Architecture im Kernteil zu ermöglichen wurde eine PluginArchitektur entwickelt. Der Kern hat keine Abhängigkeiten auf die jeweiligen Plugins. Er stellt ein IPlugin Interface bereit, was von den jeweiligen Plugins implementiert werden muss, damit Sie mit dem Kern kommunizieren können.
+Um die Clean Architecture im Kernteil (der Smarthome-Bridge) zu ermöglichen wurde eine PluginArchitektur entwickelt. Der Kern hat keine Abhängigkeiten auf die jeweiligen Plugins. Er stellt ein IPlugin Interface bereit, was von den jeweiligen Plugins implementiert werden muss, damit Sie mit dem Kern kommunizieren können.
 So können sehr leicht Programmteile entfernt oder hinzugefügt werden ohne vorhandenen Source Code zu verletzen
 Da die Plugins trotzdem geladen und instanziiert werden, wurde ein Plugin `Loader` entwickelt, der mithilfe eines ClassLoaders die Plugin Klassen nachladen kann. Es wurden Vorbereitungen getroffen um die Plugins später auch von JAR Dateien nachladen zu können. Damit soll es gewährleistet werden, dass Benutzer der Smarthome Bridge selbst Plugins Plugins mithilfe des `IPlugin` Interfaces entwickeln können. Diese Pluigins können dann einfach in einem Plugin Ordner abgelegt werden und werden dann beim Start automatisch geladen. 
 
