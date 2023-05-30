@@ -29,9 +29,24 @@ Dabei wurden 2 Testäflle definiert:
  - `createPlugin` mit inkorrekter Klasse aufgerufen
  - `createPlugin`mit korrekter Klasse aufgerufen
 
-
-
 ## Mocking
+
+### Smarthome-Bridge
+
+In den [Tests](https://github.com/DerBurri/smarthome-bridge/commit/b1a7e093325d44c0e5dcb3328886854602dcf2b4#diff-0c8a89921019846a659fc159b76d736781ddd2e8a627bee877c8e6d92effff55) der [Core](https://github.com/DerBurri/smarthome-bridge/commit/b1a7e093325d44c0e5dcb3328886854602dcf2b4#diff-5af001c8aa241046a0047be323eca831b886b2ff2d1160a6e24c2a1b10dc6ef4) Klasse der Smarthome Bridge werden Elemente verwendet, die per Dependency Injection erwartet werden. 
+Zum Zeitpunkt als ich diese Tests implementiert habe wurden nicht alle per Dependency Injection übergebenen Teile modular übergeben. 
+Sprich es wurde beispielsweise beim erstellen der Core Klasse vom Loader immer eine IConfiguration Instanz erwartet. Diese Klassen werden in den Tests mit dem Mockframework Mockito durch Platzhalterklassen ausgetauscht. Die Core Tests testen folgende Verhalten der Core Klasse. 
+Desweiteren wird ein `ICoreFeature` gemockt, da nicht das Verhalten des `ICoreFeature`s getestet wird sondern das Verhalten der Core Klasse. Da die `ICoreFeatures` auch die unterschiedlichsten Implementierungen aufweisen können ist es nicht sinnvoll sie mit einer konkreten Implementierung zu testen.
+
+ - Status Änderung mit `setState` Methode
+ - Rückgabe des korrekten States mit `getState`
+ - Test des Startens und Stoppens des Kerns
+ - Test der erfolgreichen RÜckgabe des `ICore` Typs
+ - Test der Registierung und De-Registrierung von `ICoreFeatures`
+
+
+
+### Minecraft-Plugin
 
 Zum Hinzufügen und Entfernen von Geräten im Minecraft Smarthome werden Befehle verwendet, die im Spielchat eingegeben werden. Das Interface [MinecraftCommandArgumentParser](https://github.com/DerBurri/smarthome-bridge/blob/6dbafa207e9141ad31b06d72cb8b90a2fe7a3210/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/control/MinecraftCommandArgumentParser.java), das von der Klasse [SadMinecraftCommandArgumentParser](https://github.com/DerBurri/smarthome-bridge/blob/6dbafa207e9141ad31b06d72cb8b90a2fe7a3210/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/control/SadMinecraftCommandArgumentParser.java) implementiert wird, stellt Methoden zur Konvertierung der Argumente des Befehls zu intern verwendeten Datentypen zur Verfügung. In [SadMinecraftCommandArgumentParserTest](https://github.com/DerBurri/smarthome-bridge/blob/6dbafa207e9141ad31b06d72cb8b90a2fe7a3210/plugins/minecraft-plugin/minecraft_adapter/src/test/java/home/smart/minecraft_plugin/minecraft_adapter/control/SadMinecraftCommandArgumentParserTest.java) wird diese Implementierung getestet. Zur Instantiierung des Parsers werden eine [BlockIdentifierFactory](https://github.com/DerBurri/smarthome-bridge/blob/6dbafa207e9141ad31b06d72cb8b90a2fe7a3210/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/api/implement/BlockIdentifierFactory.java) und eine [WorldIdentifierFactory](https://github.com/DerBurri/smarthome-bridge/blob/6dbafa207e9141ad31b06d72cb8b90a2fe7a3210/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/api/implement/WorldIdentifierFactory.java) per Dependency Injection benötigt. Beim Aufruf der Methode `extractBlockIdentifier` wird außerdem eine [MinecraftCommandSource](https://github.com/DerBurri/smarthome-bridge/blob/6dbafa207e9141ad31b06d72cb8b90a2fe7a3210/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/api/implement/MinecraftCommandSource.java) als Parameter erwartet. Zum Testen müssen diese Objekte gemockt werden. Diese drei Interfaces werden daher von drei handgeschriebenen Dummy-Klassen in der Test-Klasse implementiert.
 
@@ -68,8 +83,9 @@ Da die Tests leider nur nachträglich erstellt wurden, um den Anforderungen der 
 Die Test Coverage der Smarthome Bridge und des Minecraft Smarthomes wurde zunächst einzeln mit dem jacoco-maven-plugin berechnet.
 
 Zunächst die Ergebnisse für das Minecraft Smarthome:
+### Minecraft-Smarthome
+![TestCoverage](images/Minecraft%20Smarthome%20Test%20Coverage.png)
 
-![Test Coverage](images/Minecraft Smarthome Test Coverage.png)
 
 Die Test Coverage nach Statements beträgt also 6%, die Coverage nach Verzweigungen 8%.
 
@@ -91,3 +107,34 @@ if (to < 1 || maxTo < to) {
 ```
 
 Eine Verzweigung insbesondere soll nie ausgeführt werden und weist im Fall, dass sie betreten wird, nur darauf hin, dass der Code direkt davor nicht korrekt arbeitet. Sie ist sogesehen ein Laufzeit-Test und sollte daher eher in den Unit Tests sein oder zumindest mit einem ein `assert`- und kein `if`-Statement sein.
+
+### Smarthome-Bridge
+
+Folgendes Ergebis ergab die Code-Coverage beim Core Modul der Smarthome-bridge
+
+![TestCoverage](images/Smarthome-Bridge-Coverage.png)
+
+Ebenso wie beim Minecraftplugin sind die Tests nicht gleichmäßig über die Codebasis verteilt.
+
+Dies wird ersichtlich wenn ein genauerer Blick auf die Test Coverage geworfen wird.
+
+Hier die aufgeschlüsselten Felder der Test Coverage:
+
+![TestCoverageOverview](images/Smarthome-Bridge%20Test%20Coverage%20Overview.png)
+
+Hier wird ersichtlich, dass noch viele Klassen ungetestet sind. Die Core Klasse im Start Package ist jedoch schon gut von den Tests abgedekt.
+
+![TestCoverageStart](images/Smarthome-Bridge%20Test%20Start.png)
+
+Die Coverage ist ein guter Indiz für Code Teile die noch nicht von Tests abgedeckt werden. Um die Testabdeckung zu verbessern, sollten für die noch ungestesteten Klassen entsprechende Tests geschrieben werden. Damit kann sichergestellt werden, das ihr Verhalten korrekt ist.
+
+Die Metrik "Missed Instructions" bezieht sich auf den Anteil der Anweisungen im Code, die nicht von Tests abgedeckt wurden. Wenn eine Anweisung nicht abgedeckt ist, bedeutet dies, dass sie während der Ausführung der Tests nicht erreicht wurde. Dies kann bedeuten, dass der entsprechende Codepfad nicht überprüft wurde und mögliche Fehler oder unerwartete Verhaltensweisen unentdeckt bleiben können.
+
+Die Metrik "Missed Branches" bezieht sich auf den Anteil der Verzweigungen im Code, die nicht von Tests abgedeckt wurden. Eine Verzweigung entsteht, wenn der Code zwischen verschiedenen Entscheidungspunkten unterschiedliche Pfade nehmen kann. Wenn eine Verzweigung nicht abgedeckt ist, bedeutet dies, dass mindestens einer der möglichen Pfade nicht getestet wurde. Dadurch besteht das Risiko, dass Fehler oder unerwartetes Verhalten in den nicht abgedeckten Codepfaden auftreten.
+
+
+
+
+
+
+
