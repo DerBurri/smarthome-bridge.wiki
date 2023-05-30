@@ -6,7 +6,7 @@ In der Klasse [SadMinecraftCommandArgumentParser](https://github.com/DerBurri/sm
 
 ### Zusammenführen des Codes
 
-`extractStateType` wurde so umgeschrieben, dass es die Methode `parseInt` verwendet. Da das verwenden eines OptionalInt in `extractStateType` als sinnvoller als ein Optional\<Integer> erachtet wurde, wurde zusätzlich die Methode `parseInt` und deren Aufrufe in `extractBlockIdentifier` entsprechend [geändert](https://github.com/DerBurri/smarthome-bridge/commit/5b056084f5ef1f6bbf17202df93fd476d32bf559).~~~~
+`extractStateType` wurde so umgeschrieben, dass es die Methode `parseInt` verwendet. Da das verwenden eines OptionalInt in `extractStateType` als sinnvoller als ein Optional\<Integer> erachtet wurde, wurde zusätzlich die Methode `parseInt` und deren Aufrufe in `extractBlockIdentifier` entsprechend [geändert](https://github.com/DerBurri/smarthome-bridge/commit/5b056084f5ef1f6bbf17202df93fd476d32bf559).
 
 ## Zu lange Methode (und doppelter Code)
 
