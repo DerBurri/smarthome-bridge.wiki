@@ -1,0 +1,15 @@
+/* Color links */
+a {
+  color: blue;
+}
+
+/* Footer styles */
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 10px;
+}
+
