@@ -5,6 +5,49 @@ In der Anwendung werden mehrere Design Pattern umgesetzt.
 
 ## Factory Pattern
 
+```mermaid
+classDiagram
+
+PluginFactory --> IPlugin
+PluginFactory ..|> IPluginFactory : implements
+Core --> "0..n" IPlugin
+
+Loader --> "1" IPluginFactory
+Loader --> "1" Core
+
+Core --> "1" IPluginFactory
+
+
+
+
+
+class Loader{
+    +loadPlugins()
+    +init()
+}
+
+class IPluginFactory{
+    <<interface>>
+    +createPlugin(String className)
+}
+
+class Core{
+    + List<IPlugin> loadedPlugins
+    + IPluginFactory pluginFactory
+    + ...
+    + Core(plugins, pluginFactory, configuration, initialState, publisher, receiver)
+    + ...()
+    }
+
+
+class IPlugin{
+    <<interface>>
+    +load()
+    +unload()
+}
+
+```
+
 Im Kern Programmteil wurde eine Factory in der Klasse [PluginFactory](https://github.com/DerBurri/smarthome-bridge/commit/92d95b9b602404d301e60ca55ec0bd73f21b95c4#diff-540f3577cd003d73c4ce87986dec9b8a9904fc15f3dcda31d84c8c4639adaa58) umgesetzt. Die [Loader](https://github.com/DerBurri/smarthome-bridge/commit/92d95b9b602404d301e60ca55ec0bd73f21b95c4#diff-38dfacc66e23f9be8438934e7978d8bd75a9665289d8ed35aed6b278a3745346) Klasse, verwendet eine Factory Klasse um die [IPlugin](https://github.com/DerBurri/smarthome-bridge/commit/92d95b9b602404d301e60ca55ec0bd73f21b95c4#diff-50c18d409e441b9188e15809e03c52c4b1fa00e41fddbc72027f05a46a6e231c) Objekte zu erstellen und an den Kern zu übergeben. Die Verwendung der Factory ermöglicht es auch zur Laufzeit Plugins zu laden und zu erstellen. Damit müssen die neue Plugins nicht im Kern instanziiert werden sondern die Aufgabe kann durch die Factory durchgeführt werden. Dazu wird über das [IPluginFactory](https://github.com/DerBurri/smarthome-bridge/commit/92d95b9b602404d301e60ca55ec0bd73f21b95c4#diff-ffe57f64aad1e41b9cf1987a9fd33be1bd8b25edb6f50a7a809a7343a4e694e2) eine Instanz der [PluginFactory](https://github.com/DerBurri/smarthome-bridge/commit/92d95b9b602404d301e60ca55ec0bd73f21b95c4#diff-540f3577cd003d73c4ce87986dec9b8a9904fc15f3dcda31d84c8c4639adaa58) an die [Core](https://github.com/DerBurri/smarthome-bridge/commit/92d95b9b602404d301e60ca55ec0bd73f21b95c4#diff-5af001c8aa241046a0047be323eca831b886b2ff2d1160a6e24c2a1b10dc6ef4) Klasse übergeben.
 
 Im aktuellen Zustand gibt es nur eine Art von Plugin, später soll noch mit einer Vererbungsstruktur feinere Unterteilungen von Plugin Arten durchgeführt werden. Dazu würden dann weitere "SubTypePluginFactories" angelegt werden, die ebenso das IPluginFactory implementieren.
@@ -15,7 +58,6 @@ Beispielsweise in Plugins für Frontends, SmartHome Systeme oder Funktionalität
 Im aktuellen Zustand kann die Loader Klasse, die die Klassendateien der Plugins sucht, nur Plugin.class Dateien laden, die im Java Classpath an der richtigen Stelle liegen. Um die Erweiterung durch unterschiedliche Plugins zu ermöglichen, müsste diese Klasse ebenso umgebaut werden.
 
 PluginFactory:
---------------
 
 ```java
 package pluginmanager;
@@ -38,6 +80,37 @@ public class PluginFactory implements IPluginFactory {
 
 
 ## Dekorierer Pattern
+
+```mermaid
+classDiagram
+
+QueueingBlockUpdater --> "1" BlockUpdater
+QueueingBlockUpdater ..|> BlockUpdater : implements
+SadBlockUpdater ..|> BlockUpdater : implements
+ChunkedBlockUpdater ..|> BlockUpdater : implements
+ChunkedBlockUpdater --> "1" BlockUpdater
+
+class BlockUpdater{
+    <<interface>>
+    +doUpdate(BlockUpdate update)
+}
+
+class SadBlockUpdater{
+    +SadBlockUpdater()
+}
+
+class ChunkedBlockUpdater{
+    -BlockUpdater updater
+    +ChunckedBlockUpdater(BlockUpdater updater)
+    +onChunkload()
+}
+
+class QueueingBlockUpdater{
+    -BlockUpdater updater
+    +QueueingBlockUpdater(BlockUpdater updater)
+    +onRedstoneTick()
+}
+```
 
 Im Minecraft Smarthome werden Zustände von Minecraft-Blöcken geändert, um Outputs zu visualisieren. Daher gibt es im Interface [BlockUpdater](https://github.com/DerBurri/smarthome-bridge/blob/539a999decae7f512d456e631f55386119eb1c9d/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/api/implement/BlockUpdater.java) ein Methode namens `doUpdate`, die eine BlockUpdate-Instanz mit Informationen wie dem betreffenden Block oder dem neuen Zustand erwartet. Eine Implementierung dieses Interfaces namens [SadBlockUpdater](https://github.com/DerBurri/smarthome-bridge/blob/539a999decae7f512d456e631f55386119eb1c9d/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/control/SadBlockUpdater.java) implementiert diese Methode und führt beim Aufruf das Update durch. Da Minecraft aber Minecraft ist und Minecraft-Dinge macht, reicht das so nicht aus.
 
