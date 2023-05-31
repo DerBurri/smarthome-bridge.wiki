@@ -5,6 +5,7 @@ In der Anwendung werden mehrere Design Pattern umgesetzt.
 ## Factory Pattern
 
 ```mermaid
+%%{init: {'theme':'forest'}}%%
 classDiagram
 
 PluginFactory --> IPlugin
@@ -61,7 +62,9 @@ package pluginmanager;
 import java.lang.reflect.InvocationTargetException;
 
 public class PluginFactory implements IPluginFactory {
-    public IPlugin createPlugin(String className) throws IllegalAccessException, InstantiationException, NoSuchMethodException, InvocationTargetException, ClassNotFoundException {
+    public IPlugin createPlugin(String className) throws IllegalAccessException,
+
+     InstantiationException, NoSuchMethodException, InvocationTargetException, ClassNotFoundException {
         Class<?> clazz = Class.forName(className);
         if (IPlugin.class.isAssignableFrom(clazz)) {
             return (IPlugin) clazz.getDeclaredConstructor().newInstance();
@@ -74,6 +77,7 @@ public class PluginFactory implements IPluginFactory {
 ## Dekorierer Pattern
 
 ```mermaid
+%%{init: {'theme':'forest'}}%%
 classDiagram
 
 QueueingBlockUpdater --> "1" BlockUpdater
