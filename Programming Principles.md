@@ -109,7 +109,7 @@ Die im Abschnitt "[Dekorierer Pattern](#Dekorierer Pattern)" beschriebenen Klass
 
 ### Dependency Inversion Principle
 
-Das Dependency Inversion Principle wird im Kernteil des Porgamms durch die Verwendung von Interfaces umgesetzt.
+Das Dependency Inversion Principle wird im Kernteil des Progamms durch die Verwendung von Interfaces umgesetzt.
 
 Desweiteren wird das Inversion of Control (IoC) Muster verwendet.
 
@@ -183,7 +183,7 @@ Hohe Kohäsion wird unter anderem durch die Anwendung des Single Responsibility 
 
 ## DRY
 
-Das DRY-Prinzip wurde woimmer möglich umgesetzt, indem mit verschiedenen Mechaniken wie der Clean Architecture, Design Patterns oder der Anwendung der anderen, konkreteren Programming Principles eine lose Kopplung erreicht und damit ein Aufrufen bereits bestehenden Codes aus einem anderen Kontext ermöglicht wurde.
+Das DRY-Prinzip wurde wo immer möglich umgesetzt, indem mit verschiedenen Mechaniken wie der Clean Architecture, Design Patterns oder der Anwendung der anderen, konkreteren Programming Principles eine lose Kopplung erreicht und damit ein Aufrufen bereits bestehenden Codes aus einem anderen Kontext ermöglicht wurde.
 
 Beispielsweise sorgen das Single Responsibility und Interface Segregation Principle dafür, dass Code ohne Kontext, der nicht zwingend notwendig ist, verwendet werden kann. Durch Dependency Inversion und Injection kann eine Instanz einer solchen, bereis frei nutzbaren Klasse, auch einfach an anderer Stelle verwendet werden. Im Minecraft Smarthome wird beispielsweise die Klasse [SadDeviceProvider](https://github.com/DerBurri/smarthome-bridge/blob/9f45cc5fca3193afae48f73958938be557f362d3/plugins/minecraft-plugin/controller/src/main/java/home/smart/minecraft_plugin/controller/start/ControllerStarter.java#L38) mehrfach instantiiert und genutzt.
 
@@ -191,7 +191,7 @@ Natürlich wurde auch im "Kleinen" das DRY-Prinzip umgesetzt, indem beispielswei
 
 ## DRY
 
-Das DRY-Prinzip wurde woimmer möglich umgesetzt, indem mit verschiedenen Mechaniken wie der Clean Architecture, Design Patterns oder der Anwendung der anderen, konkreteren Programming Principles eine lose Kopplung erreicht und damit ein Aufrufen bereits bestehenden Codes aus einem anderen Kontext ermöglicht wurde.
+Das DRY-Prinzip wurde wo immer möglich umgesetzt, indem mit verschiedenen Mechaniken wie der Clean Architecture, Design Patterns oder der Anwendung der anderen, konkreteren Programming Principles eine lose Kopplung erreicht und damit ein Aufrufen bereits bestehenden Codes aus einem anderen Kontext ermöglicht wurde.
 
 Beispielsweise sorgen das Single Responsibility und Interface Segregation Principle dafür, dass Code ohne Kontext, der nicht zwingend notwendig ist, verwendet werden kann. Durch Dependency Inversion und Injection kann eine Instanz einer solchen, bereis frei nutzbaren Klasse, auch einfach an anderer Stelle verwendet werden. Im Minecraft Smarthome wird beispielsweise die Klasse [SadDeviceProvider](https://github.com/DerBurri/smarthome-bridge/blob/9f45cc5fca3193afae48f73958938be557f362d3/plugins/minecraft-plugin/controller/src/main/java/home/smart/minecraft_plugin/controller/start/ControllerStarter.java#L38) mehrfach instantiiert und genutzt.
 

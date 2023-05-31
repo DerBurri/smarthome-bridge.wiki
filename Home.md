@@ -32,8 +32,10 @@ Die Smarthome-Bridge verwaltet eine Konfiguration, kennt alle Geräte und übern
 Um die Funktionalität des Kerns der Smarthome-Bridge unabhängiger von Drittbibliotheken zu gestalten, wurde mithilfe der Clean Architecture eine Plugin Architektur mit einheitlicher Schnittstelle geschaffen.
 
 Neue Features für die Bridge können somit als Plugin angebunden werden.
-Im folgenden Klassendiagramm ist der Entwurf ersichtlich, den wir uns für die Bridge überlegt haben. Das Tool ist noch lange nicht fertig und braucht noch sehr viel Arbeit. Die grundlegenden Strukturen zur Anbindung sind jedoch bereits implementiert und in folgendem Diagramm ersichtlich. Im momentanen Zustand im [Repo](https://github.com/DerBurri/smarthome-bridge) ist diese Struktur auch noch nicht komplett umgesetzt geschweige denn vollständig. Zu Beginn des Projektes war ich der Ansicht, es wäre sinnvoll, einzelne `Plugins` wie die Configuration oder den EventPublisher als feste Bestandteile des Kerns der Bridge zu sehen. Um das System jedoch komplett modular zu halten, wollte ich jedoch versuchen, alle Elemente lose an den Kern der Bridge zu koppeln.
+
+Im folgenden Klassendiagramm ist der Entwurf ersichtlich, den wir uns für die Bridge überlegt haben. Das Tool ist noch lange nicht fertig und braucht noch sehr viel Arbeit. Die grundlegenden Strukturen zur Anbindung sind jedoch bereits implementiert und in folgendem Diagramm ersichtlich. Im momentanen Zustand im [Repository](https://github.com/DerBurri/smarthome-bridge) ist diese Struktur auch noch nicht komplett umgesetzt geschweige denn vollständig. Zu Beginn des Projektes war ich der Ansicht, es wäre sinnvoll, einzelne `Plugins` wie die Configuration oder den EventPublisher als feste Bestandteile des Kerns der Bridge zu sehen. Um das System jedoch komplett modular zu halten, wollte ich jedoch versuchen, alle Elemente lose an den Kern der Bridge zu koppeln.
 Ein hochauflösendes Bild des Klassendiagramms ist im [Wiki](https://github.com/DerBurri/smarthome-bridge/wiki) zu finden.
+
 
 ```mermaid
 %%{init: {'theme':'forest'}}%%
