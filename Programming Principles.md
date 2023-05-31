@@ -12,7 +12,7 @@ Nach dem Single Responsibility Principle soll eine Klasse nicht zu viele Verantw
 
 In unserem Programmentwurf wurde das Single Responsibility Principle in Commit [Configuration Commit](https://github.com/DerBurri/smarthome-bridge/commit/741bc5e5bccf22525ae1ef67f4d1b8da208c490b) in der Klasse Configuration umgesetzt.
 
-Jede Klasse der Configuration Architektur hat eine oder höchstens 2 Funktionen.
+Jede Klasse der Configuration Architektur hat eine Funktion bis auf die Configuration Klasse. Im nachhinein ist aufgefallen, das für die Einhaltung des Single Responsibility Principle `IConfiguration` und `IPlugin` getrennt werden müsste in 2 seperate Klassen.
 
 
 #### Klasse Configuration
@@ -67,9 +67,6 @@ class ConfigTree{
 
 Durch das [IPlugin](https://github.com/DerBurri/smarthome-bridge/commit/aecbe9f6d3658bf414a86da1dd894667569c99ff#diff-50c18d409e441b9188e15809e03c52c4b1fa00e41fddbc72027f05a46a6e231c) Interface im [Loader](https://github.com/DerBurri/smarthome-bridge/commit/aecbe9f6d3658bf414a86da1dd894667569c99ff#diff-38dfacc66e23f9be8438934e7978d8bd75a9665289d8ed35aed6b278a3745346) Programmteil unserer Anwendung wird das Open-Closed Principle umgesetzt.
 
-Die Schnittstellendefinitionen sind jedoch zum aktuellen Punkt noch nicht final, es müssen noch Anpassungen durchgeführt werden um den endgültigen Designvorstellungen gerecht zu werden.
-Deswegen wird das Interface Segregation Principle noch nicht zur vollen Zufriedenheit umgesetzt. (Trennung von Notifications und Load Funktionalität im erwähnten Commit: [PluginLoader Commit](https://github.com/DerBurri/smarthome-bridge/commit/aecbe9f6d3658bf414a86da1dd894667569c99ff))
-
 Das IPlugin Interface stellt die `load` Methode bereit, die von jedem Kernplugin implementiert werden muss. (Beispiel für Plugin: [ServletPlugin](https://github.com/DerBurri/smarthome-bridge/commit/aecbe9f6d3658bf414a86da1dd894667569c99ff#diff-5aedecd249d70e5b233e7a7eeb944ed3555885569d1afa1f67e478200157de59)) Durch die Implementierung der `Load` Methode in jedem Kernplugin, wird sichergestellt dass jedes Plugin seine eigene Initialisierung durchführen kann, ohne dass bestehender Code der `Loader` oder `Core` Klasse verändert wird.
 So können verschiedene Plugins dynamisch vom Kern oder einem externen Loader geladen und an den Kern angedockt werden.
 
@@ -110,6 +107,8 @@ Die Klassen `ConfigMap` und `ConfigKey` erben von der Klasse `ConfigTree`. Die e
 3. Abgeleitete Klasse ConfigKey: Die Klasse ConfigKey erweitert ebenfalls die Basisklasse ConfigTree. Sie repräsentiert einen einzelnen Konfigurationsschlüssel mit einem Wert.
 
 Zusammenfassend lässt sich sagen, dass das gezeigte Codebeispiel das Liskov-Substitutionsprinzip einhält, da die abgeleiteten Klassen die Verträge der Basisklasse einhalten und deren Funktionen erweitern, ohne das erwartete Verhalten zu ändern.
+
+Im aktuellen Zustand müssen sich die Plugins, die Werte in die Configuration Datenstruktur schreiben ihre Konfigurationhierachie selbst merken, um die richige Methode zum lesen der Konfiguration zu verwenden. Fehlerbehandlung muss im aktuellen Zustand außerhalb der Configuration Klasse durchgeführt werden.
 
 ### Interface Segregation Principle
 
