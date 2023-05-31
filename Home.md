@@ -1,5 +1,7 @@
 # Advanced Software Engineering Smarthome Bridge
 
+Das gesamte [Wiki](https://github.com/DerBurri/smarthome-bridge/wiki) ist mit hochauflösenden Bildern auf Github verfügbar.
+
 ## Authors
 
 Maximilian Burr + Cedric Becker
