@@ -6,11 +6,11 @@ SOLID
 
 ### Single Responsibility Principle
 
-Nach dem Single Responsibility Principle soll eine Klasse nicht zu viele Verantwortlichkeiten aufweisen.
+Nach dem Single Responsibility Principle soll eine Klasse nur eine Verantwortlichkeit aufweisen.
 
 In unserem Programmentwurf wurde das Single Responsibility Principle in Commit [Configuration Commit](https://github.com/DerBurri/smarthome-bridge/commit/741bc5e5bccf22525ae1ef67f4d1b8da208c490b) in der Klasse Configuration umgesetzt.
 
-Jede Klasse der Configuration Architektur hat eine oder höchstens 2 Funktionen.
+Jede Klasse der Configuration Architektur hat nur eine Funktion, außer die Configuration Klasse selbst da sie noch das IPlugin Interface implementiert. Dies kann noch in eine eigene Klasse ausgelagert werden.
 
 #### Klasse Configuration
 

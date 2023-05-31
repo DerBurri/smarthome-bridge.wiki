@@ -89,7 +89,8 @@ Zunächst die Ergebnisse für das Minecraft Smarthome:
 
 ### Minecraft-Smarthome
 
-![TestCoverage](./images/Minecraft-Smarthome-Test-Coverage.png)
+![Test Coverage](./images/Minecraft-Smarthome-Test-Coverage.png)
+
 
 Die Test Coverage nach Statements beträgt also 6%, die Coverage nach Verzweigungen 8%.
 
