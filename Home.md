@@ -8,19 +8,28 @@ Maximilian Burr + Cedric Becker
 
 Eine Smarthome Bridge, ermöglicht es verschiedene Smarthome Systeme unterschiedlicher Hersteller durch Plugins anzubinden. Dies bedeutet, dass die Benutzer dieser Bridge die Freiheit haben Geräte unterschiedlicher Marken und Modelle miteinander zu verbinden. Dadurch kann ein nahtloses Smarthome-Erlebnis geschaffen werden und hilft den Dschungel an am Markt erhätlichen Systemem etwas zu lichten. Die Smarthome Bridge bietet durch die Plugin Funktionalität eigene Möglichkeiten ein Frontend anzubinden. Dazu bietet die Bridge ein Interface an, was von anderen Programmteilen implementiert werden kann, um an die Bridge anzukoppeln.
 
-## Software Design Core
+Um die Smarthome Bridge auszuführen kann einfach das Bridge Modul der Anwendung mit Maven gebaut und ausgeführt werden. Das Maven Package Goal erstellt automatisch eine ausführbare JAR Datei.
+
+Das Minecraft Smarthome Plugin kann ebenfalls mit Maven gebaut werden, vorher müssen aber folgende Vorbedingungen erfüllt sein.
+
+- Lauffähiger Minecraft Paper Server (Minecraft Version 1.19.3)
+- Umgebungsvariable MC_PLUGINS_DIR muss auf den plugins Ordner des Minecraft Servers gesetzt sein.
+
+Nachdem die Vorbedingungen erfüllt sind, kann mit `mvn install` das Projekt gebaut und die korrekte JAR Datei automatisch in den Plugins Ordner kopiert werden.
+
+## Software Design
 
 Die Anwendung wird in mehrere unabhängig lauffähige Teile getrennt. Die unabhängigen Module werden mittels eines Buildsystems unabhängig voneinander verwaltet. Dazu verwenden wir das Buildsystem Maven für Java.
 
-### Kernteil (Bridge)
+### Smarthome-Bridge
 
-Der Kernteil übernimmt die Kommunikation und Verwaltung der einzelnen Systeme.
-Er verwaltet eine Konfiguration und kennt alle Geräte. Übernimmt die Kommunikation und die Transformation der Nachrichten für die einzelnen Smarthome Systeme die mit der SmartHome Bridge angesprochen werden.
+Die Smarthome-Bridge übernimmt die Kommunikation und Verwaltung der einzelnen Systeme.
+Er verwaltet eine Konfiguration und kennt alle Geräte.Sie übernimmt die Kommunikation und die Transformation der Nachrichten für die einzelnen Smarthome Systeme die mit der Smart-Home Bridge angesprochen werden.
 
-Um die Funktionalität des Kerns unabhängiger von Drittbibliotheken zu gestalten, wurde mithilfe der Clean Architecture eine Plugin mit einheitlicher Schnittstelle geschaffen.
+Um die Funktionalität des Kerns unabhängiger von Drittbibliotheken zu gestalten, wurde mithilfe der Clean Architecture eine Plugin Architektur mit einheitlicher Schnittstelle geschaffen.
 
 Neue Features für die Bridge können somit als Plugin angebunden werden.
-Im folgenden Klassendiagramm ist der Entwurf ersichtlich, den wir uns für die Bridge überlegt haben. Das Tool ist noch lange nicht fertig und braucht noch sehr viel Arbeit. Die grundlegenden Strukturen zur Anbindung sind jedoch bereits implementiert und in folgendem Diagramm ersichtlich. Im momentanen Zustand im [Repo](https://github.com/DerBurri/smarthome-bridge) ist diese Struktur auch noch nicht komplet umgesetzt geschweige den Vollständig. Zu Beginn des Projektes war ich der Ansicht es wäre sinnvoll einzelne `Plugins` wie die Configuration oder den EventPublisher als feste Bestandteile des Kerns zu sehen. Um das System jedoch komplett modular zu halten, wollte ich jedoch versuchen alle Elemente lose an den Kern zu koppeln.
+Im folgenden Klassendiagramm ist der Entwurf ersichtlich, den wir uns für die Bridge überlegt haben. Das Tool ist noch lange nicht fertig und braucht noch sehr viel Arbeit. Die grundlegenden Strukturen zur Anbindung sind jedoch bereits implementiert und in folgendem Diagramm ersichtlich. Im momentanen Zustand im [Repo](https://github.com/DerBurri/smarthome-bridge) ist diese Struktur auch noch nicht komplett umgesetzt geschweige den Vollständig. Zu Beginn des Projektes war ich der Ansicht es wäre sinnvoll einzelne `Plugins` wie die Configuration oder den EventPublisher als feste Bestandteile des Kerns zu sehen. Um das System jedoch komplett modular zu halten, wollte ich jedoch versuchen alle Elemente lose an den Kern zu koppeln.
 
 ```mermaid
 %%{init: {'theme':'forest'}}%%
@@ -109,7 +118,7 @@ class IReceiver {
 }
 ```
 
-### Minecraft-Plugin
+### Minecraft-Smarthome
 
 Zunächst muss die folgende Aussage aus der Themenmitteilung berichtigt werden:
 
