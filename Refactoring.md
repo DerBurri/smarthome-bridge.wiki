@@ -71,3 +71,48 @@ Somit können nun auch mehrere Methoden von `extractBlockIdentifier` extrahiert 
 - Parameter lesen und Z setzen (`getAndParseZ`)
 
 [Hier](https://github.com/DerBurri/smarthome-bridge/commit/9f45cc5fca3193afae48f73958938be557f362d3) sind die Änderungen.
+
+## Zu lange Methoden
+
+Die Methode loadFromBundle in der Klasse [Loader](https://github.com/DerBurri/smarthome-bridge/blob/44accdd59fbb5a01035f7f549cc54c2bc63291cd/bridge/core/src/main/java/pluginmanager/Loader.java) ist zu lang und zu kompliziert. Ebenso ist sie nicht geeignet für die geplante Erweiterung der Loader Klasse um die Funktionalität, Plugins aus JAR Dateien zu laden.
+Um diese Funktionalität zu bekommen, muss die Klasse refactored werden. Desweiteren hätte es ebenso doppelten Code bedeutet. Aus diesem Grund wurde das Refactoring der Methode und der Beginn der Erweiterung um die JAR Lade Funktionalität in einem Schritt durchgeführt. Folgende Refactor Schritte wurden durchgeführt.
+
+### Extrahierung von Methoden
+
+Code Abschnitte wie das Erstellen der Plugin Objekte und das Hinzufügen zur Liste der geladenen Plugins sind für Jar Plugins und gebundelte Plugins gleich. 
+In der Funktion loadFromBundle wurde vor dem Refactoring beides durchgeführt. 
+Die Methode createPlugin wurde dadurch neu erstellt.
+
+```java
+ private void createPlugin(String className) {
+        try {
+            pluginList.add(pluginFactory.createPlugin(className));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+```
+
+Die Änderungen wurden in diesem [Commit](https://github.com/DerBurri/smarthome-bridge/commit/44accdd59fbb5a01035f7f549cc54c2bc63291cd) durchgeführt.
+Im erwähnten Commit wurden noch mehr Refactorings durchgeführt.
+
+## Methoden Namen nicht mehr passend
+
+Durch die Erweiterung der Loader Klasse durch eine JAR Plugin Lade Funktionalität konnte durch den Namen der Methode loadPluginsFromBundle nicht mehr festgestellt werden, für welchen Einsatzzweck sie geplant war, da sie nun für beide Funktionsweisen eingesetzt werden konnte.
+### Umbenennung von Methoden
+
+Der Name der Methode loadFromBundle in der Klasse [Loader](https://github.com/DerBurri/smarthome-bridge/blob/44accdd59fbb5a01035f7f549cc54c2bc63291cd/bridge/core/src/main/java/pluginmanager/Loader.java) ist seit der Erweiterung nicht mehr zutreffend. Sie hatte eigentlich nur die Aufgabe, die Classfiles aus einem übergebenen File Objekt zu laden.
+Bei der Erweiterung ist aufgefallen, dass diese Methode diese Aufgabe für beide Einsatzzwecke durchführen kann, sowohl für Classfiles im Classpath als auch Classfiles in Path Files. Für diesen Einsatzzweck wurde die Methode umbenannt.
+Um dem neuen Namen gerecht zu werden lautet ihr neuer Name nun loadPluginsFromDirectory.
+
+Die Änderungen bei diesen Refactorings wurden im gleichen [Commit](https://github.com/DerBurri/smarthome-bridge/commit/44accdd59fbb5a01035f7f549cc54c2bc63291cd) durchgeführt.
+
+
+
+
+
+
+
+
+
+
