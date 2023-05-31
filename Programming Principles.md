@@ -21,6 +21,7 @@ Die Klasse [Configuration](https://github.com/DerBurri/smarthome-bridge/commit/7
 Die Aufgabenteilung durch das Single Responsibility Principle wird dadurch erreicht, dass Funktionalitäten, wie das Speichern der Configuration auf dem Dateisystem und das Laden der jeweiligen Konfiguration, in einzelne Klassen ausgelagert wurden. Ebenso wurde die Datenhaltung der Konfiguration in einem Baum in eine extra Klassenstruktur ausgelagert.
 
 ```mermaid
+%%{init: {'theme':'forest'}}%%
 classDiagram
 
 Configuration --> "1" ConfigMap
@@ -125,6 +126,7 @@ Die Klasse Core hat ebenfalls Abhängigkeiten von den abstrakten Schnittstellen 
 Die Abhängigkeit von abstrakten Schnittstellen wird auch in beide Richtungen verwendet. Durch die Implementierung des ICore Interfaces kann der Core auch von anderen Plugin Loadern verwendet werden. Der Core soll zukünfig eine Liste von `Core Features` anbieten, die durch die Plugins erweitert werden kann. Dadurch können Features, die von Plugins geschaffen wurden, anderen Plugins zur Verfügung gestellt werden. 
 
 ```mermaid
+%%{init: {'theme':'forest'}}%%
 classDiagram
     class Core {
         + IConfiguration configuration
