@@ -27,10 +27,12 @@ Die Anwendung wird in mehrere unabhängig lauffähige Teile getrennt. Die unabh�
 
 Die Smarthome-Bridge verwaltet eine Konfiguration, kennt alle Geräte und übernimmt die Kommunikation und die Transformation der Nachrichten für die einzelnen Smarthome Systeme, die mit der Smarthome Bridge angesprochen werden.
 
-Um die Funktionalität des Kerns unabhängiger von Drittbibliotheken zu gestalten, wurde mithilfe der Clean Architecture eine Plugin Architektur mit einheitlicher Schnittstelle geschaffen.
+Um die Funktionalität des Kerns der Smarthome-Bridge unabhängiger von Drittbibliotheken zu gestalten, wurde mithilfe der Clean Architecture eine Plugin Architektur mit einheitlicher Schnittstelle geschaffen.
 
 Neue Features für die Bridge können somit als Plugin angebunden werden.
-Im folgenden Klassendiagramm ist der Entwurf ersichtlich, den wir uns für die Bridge überlegt haben. Das Tool ist noch lange nicht fertig und braucht noch sehr viel Arbeit. Die grundlegenden Strukturen zur Anbindung sind jedoch bereits implementiert und in folgendem Diagramm ersichtlich. Im momentanen Zustand im [Repository](https://github.com/DerBurri/smarthome-bridge) ist diese Struktur auch noch nicht komplett umgesetzt geschweige denn vollständig. Zu Beginn des Projektes war ich der Ansicht, es wäre sinnvoll, einzelne `Plugins` wie die Configuration oder den EventPublisher als feste Bestandteile des Kerns zu sehen. Um das System jedoch komplett modular zu halten, wollte ich jedoch versuchen, alle Elemente lose an den Kern zu koppeln.
+
+Im folgenden Klassendiagramm ist der Entwurf ersichtlich, den wir uns für die Bridge überlegt haben. Das Tool ist noch lange nicht fertig und braucht noch sehr viel Arbeit. Die grundlegenden Strukturen zur Anbindung sind jedoch bereits implementiert und in folgendem Diagramm ersichtlich. Im momentanen Zustand im [Repository](https://github.com/DerBurri/smarthome-bridge) ist diese Struktur auch noch nicht komplett umgesetzt geschweige denn vollständig. Zu Beginn des Projektes war ich der Ansicht, es wäre sinnvoll, einzelne `Plugins` wie die Configuration oder den EventPublisher als feste Bestandteile des Kerns der Bridge zu sehen. Um das System jedoch komplett modular zu halten, wollte ich jedoch versuchen, alle Elemente lose an den Kern der Bridge zu koppeln.
+
 
 ```mermaid
 %%{init: {'theme':'forest'}}%%
@@ -133,4 +135,4 @@ Minecraft ist kein Smarthome System. Unsere Smarthome Bridge allerdings auch nic
 
 Außerdem gibt es weiterhin das Plugin für unser Kern System, die Smarthome Bridge. Es soll über REST mit dem Minecraft-Smarthome-System kommunizieren.
 
-Das Plugin für das Kernsystem und die Kommunikation über REST wurden in diesem Projekt nicht mehr umgesetzt. Das Minecraft-Smarthome jedoch wurde implementiert und befindet sich in einem nutzbaren Zustand (davon abgesehen, dass es, da es nicht mit der Smarthome Bridge kommunizieren, noch nicht sooo viel praktischen Nutzen hat).
+Das Plugin für die Smarthome-Bridge und die Kommunikation über REST wurden in diesem Projekt nicht mehr umgesetzt. Das Minecraft-Smarthome jedoch wurde implementiert und befindet sich in einem nutzbaren Zustand (davon abgesehen, dass es, da es nicht mit der Smarthome Bridge kommunizieren, noch nicht sooo viel praktischen Nutzen hat).
