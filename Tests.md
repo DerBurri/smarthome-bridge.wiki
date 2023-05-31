@@ -1,4 +1,6 @@
-# Tests
+# Unit Tests
+
+## Allgemein
 
 ### CurrentConverter
 
@@ -29,6 +31,7 @@ Dabei wurden 2 Testäflle definiert:
  - `createPlugin` mit inkorrekter Klasse aufgerufen
  - `createPlugin`mit korrekter Klasse aufgerufen
 
+
 ## Mocking
 
 ### Smarthome-Bridge
@@ -46,7 +49,7 @@ Desweiteren wird ein `ICoreFeature` gemockt, da nicht das Verhalten des `ICoreFe
 
 
 
-### Minecraft-Plugin
+### Minecraft Smarthome-
 
 Zum Hinzufügen und Entfernen von Geräten im Minecraft Smarthome werden Befehle verwendet, die im Spielchat eingegeben werden. Das Interface [MinecraftCommandArgumentParser](https://github.com/DerBurri/smarthome-bridge/blob/6dbafa207e9141ad31b06d72cb8b90a2fe7a3210/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/control/MinecraftCommandArgumentParser.java), das von der Klasse [SadMinecraftCommandArgumentParser](https://github.com/DerBurri/smarthome-bridge/blob/6dbafa207e9141ad31b06d72cb8b90a2fe7a3210/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/control/SadMinecraftCommandArgumentParser.java) implementiert wird, stellt Methoden zur Konvertierung der Argumente des Befehls zu intern verwendeten Datentypen zur Verfügung. In [SadMinecraftCommandArgumentParserTest](https://github.com/DerBurri/smarthome-bridge/blob/6dbafa207e9141ad31b06d72cb8b90a2fe7a3210/plugins/minecraft-plugin/minecraft_adapter/src/test/java/home/smart/minecraft_plugin/minecraft_adapter/control/SadMinecraftCommandArgumentParserTest.java) wird diese Implementierung getestet. Zur Instantiierung des Parsers werden eine [BlockIdentifierFactory](https://github.com/DerBurri/smarthome-bridge/blob/6dbafa207e9141ad31b06d72cb8b90a2fe7a3210/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/api/implement/BlockIdentifierFactory.java) und eine [WorldIdentifierFactory](https://github.com/DerBurri/smarthome-bridge/blob/6dbafa207e9141ad31b06d72cb8b90a2fe7a3210/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/api/implement/WorldIdentifierFactory.java) per Dependency Injection benötigt. Beim Aufruf der Methode `extractBlockIdentifier` wird außerdem eine [MinecraftCommandSource](https://github.com/DerBurri/smarthome-bridge/blob/6dbafa207e9141ad31b06d72cb8b90a2fe7a3210/plugins/minecraft-plugin/minecraft_adapter/src/main/java/home/smart/minecraft_plugin/minecraft_adapter/api/implement/MinecraftCommandSource.java) als Parameter erwartet. Zum Testen müssen diese Objekte gemockt werden. Diese drei Interfaces werden daher von drei handgeschriebenen Dummy-Klassen in der Test-Klasse implementiert.
 
@@ -59,6 +62,7 @@ Die beiden anderen Dummy-Klassen sind ähnlich umgesetzt und ahmen das Verhalten
 ### Automatic
 
 Die Tests sind automatisiert. Das bedeutet, dass sie im normalen Build Prozess mitausgeführt werden und dieser abgebrochen wird, falls mindestens ein Test fehlschlägt. Selbst ohne Vorwissen des Programmierers zieht ein Build nach einer potentiellen Änderung am Code somit ein Durchlaufen aller Tests nach sich, das nur im Fehlerfall "meckert".
+Wir verwenden in unserem Projekt das Build System Maven. In Maven beinhaltet der Standard Bauprozess die automatische Durchführung der Tests.
 
 ### Thorough
 
@@ -70,11 +74,12 @@ Die Tests sind wiederholbar. Nach dem Durchlauf der Tests sind keine Zustände v
 
 ### Independent
 
-Die Tests sind unabhängig voneinander, da alle benötigten Startzustände in jedem Test erneut hergestellt und nicht von bereits gelaufenen Tests wiederverwendet werden.
+Die Tests sind unabhängig voneinander, da alle benötigten Startzustände in jedem Test erneut hergestellt und nicht von bereits gelaufenen Tests wiederverwendet werden. 
+
 
 ### Professional
 
-Die Tests sind nach größtenteils simpel gehalten. Die Methoden und Dummy-Klassen bei den Tests mit Mocking verbergen ein Stück weit Komplexität. Dabei wurde jedoch versucht, sprechende Namen für Methoden und auch Konstanten zu wählen, sodass ein Verständnis des Test-Codes möglichst leicht fällt. Die Auslagerung wurde als sinnvoll erachtet, da sonst viel Code wiederholt werden müsste und ein nachträgliches Ändern der Anforderungen und damit auch der Tests wesentlich aufwändiger würde.
+Die Tests sind größtenteils simpel gehalten. Die Methoden und Dummy-Klassen bei den Tests mit Mocking verbergen ein Stück weit Komplexität. Dabei wurde jedoch versucht, sprechende Namen für Methoden und auch Konstanten zu wählen, sodass ein Verständnis des Test-Codes möglichst leicht fällt. Die Auslagerung wurde als sinnvoll erachtet, da sonst viel Code wiederholt werden müsste und ein nachträgliches Ändern der Anforderungen und damit auch der Tests wesentlich aufwändiger würde.
 
 ## Test Coverage
 
@@ -83,10 +88,19 @@ Da die Tests leider nur nachträglich erstellt wurden, um den Anforderungen der 
 Die Test Coverage der Smarthome Bridge und des Minecraft Smarthomes wurde zunächst einzeln mit dem jacoco-maven-plugin berechnet.
 
 Zunächst die Ergebnisse für das Minecraft Smarthome:
+
 ### Minecraft-Smarthome
+
 ![TestCoverage](./images/Minecraft-Smarthome-Test-Coverage.png)
 
+```mermaid
 
+
+class BlockUpdater{
+    <<interface>>
+}
+
+```
 Die Test Coverage nach Statements beträgt also 6%, die Coverage nach Verzweigungen 8%.
 
 Da die Tests nicht gleichmäßig über die Codebasis verteilt sind, sondern stattdessen nur zwei Klassen getestet wurden, ist auch die Coverage für diese beiden Klassen von Interesse. Zum einen für SadCurrentConverter:
@@ -114,7 +128,7 @@ Folgendes Ergebis ergab die Code-Coverage beim Core Modul der Smarthome-bridge
 
 ![TestCoverage](images/Smarthome-Bridge-Coverage.png)
 
-Ebenso wie beim Minecraftplugin sind die Tests nicht gleichmäßig über die Codebasis verteilt.
+Ebenso wie beim Minecraft Smarthome sind die Tests nicht gleichmäßig über die Codebasis verteilt.
 
 Dies wird ersichtlich wenn ein genauerer Blick auf die Test Coverage geworfen wird.
 
