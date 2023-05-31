@@ -2,7 +2,6 @@
 
 In der Anwendung werden mehrere Design Pattern umgesetzt.
 
-
 ## Factory Pattern
 
 ```mermaid
@@ -54,7 +53,6 @@ Im aktuellen Zustand gibt es nur eine Art von Plugin, später soll noch mit eine
 
 Beispielsweise in Plugins für Frontends, SmartHome Systeme oder Funktionalitätserweiterungen des Kerns.
 
-
 Im aktuellen Zustand kann die Loader Klasse, die die Klassendateien der Plugins sucht, nur Plugin.class Dateien laden, die im Java Classpath an der richtigen Stelle liegen. Um die Erweiterung durch unterschiedliche Plugins zu ermöglichen, müsste diese Klasse ebenso umgebaut werden.
 
 PluginFactory:
@@ -75,9 +73,6 @@ public class PluginFactory implements IPluginFactory {
     }
 }
 ```
-
-
-
 
 ## Dekorierer Pattern
 

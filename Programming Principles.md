@@ -4,25 +4,21 @@ Programming Principles
 SOLID
 -----
 
-
 ### Single Responsibility Principle
 
 Nach dem Single Responsibility Principle soll eine Klasse nicht zu viele Verantwortlichkeiten aufweisen.
 
-
 In unserem Programmentwurf wurde das Single Responsibility Principle in Commit [Configuration Commit](https://github.com/DerBurri/smarthome-bridge/commit/741bc5e5bccf22525ae1ef67f4d1b8da208c490b) in der Klasse Configuration umgesetzt.
 
-Jede Klasse der Configuration Architektur hat eine Funktion bis auf die Configuration Klasse. Im nachhinein ist aufgefallen, das für die Einhaltung des Single Responsibility Principle `IConfiguration` und `IPlugin` getrennt werden müsste in 2 seperate Klassen.
-
+Jede Klasse der Configuration Architektur hat eine oder höchstens 2 Funktionen.
 
 #### Klasse Configuration
 
 Das Klassenkonstrukt um [Configuration](https://github.com/DerBurri/smarthome-bridge/commit/741bc5e5bccf22525ae1ef67f4d1b8da208c490b#diff-d29646b68aa9828927be22a8175428cfe80704aa9dfc9a0f6bfd8ef4a0d8f989) ist in mehrere Subklassen aufgebaut, die alle einzelne Aufgaben übernehmen.
 
-Die Klasse [Configuration](https://github.com/DerBurri/smarthome-bridge/commit/741bc5e5bccf22525ae1ef67f4d1b8da208c490b#diff-d29646b68aa9828927be22a8175428cfe80704aa9dfc9a0f6bfd8ef4a0d8f989) hat die Aufgabe die Konfiguration bereitzustellen, sie implementiert die Schnittstelle zu anderen Programmteilen an über die Plugin Schnittstelle des Kerns. Dies macht sie indem sie das Interface [IConfiguration](https://github.com/DerBurri/smarthome-bridge/commit/741bc5e5bccf22525ae1ef67f4d1b8da208c490b#diff-1509963eb825ab5d7b78a2e67b135ad5976c32301f67110f6267e3a4dda4d225) implementiert.
+Die Klasse [Configuration](https://github.com/DerBurri/smarthome-bridge/commit/741bc5e5bccf22525ae1ef67f4d1b8da208c490b#diff-d29646b68aa9828927be22a8175428cfe80704aa9dfc9a0f6bfd8ef4a0d8f989) hat die Aufgabe die Konfiguration bereitzustellen, sie implementiert die Schnittstelle zu anderen Programmteilen über die Plugin Schnittstelle des Kerns. Dies macht sie indem sie das Interface [IConfiguration](https://github.com/DerBurri/smarthome-bridge/commit/741bc5e5bccf22525ae1ef67f4d1b8da208c490b#diff-1509963eb825ab5d7b78a2e67b135ad5976c32301f67110f6267e3a4dda4d225) implementiert.
 
 Die Aufgabenteilung durch das Single Responsibility Prinzip wird dadurch erreicht, dass Funktionalitäten wie das Speichern der Configuration auf dem Dateisystem und das Laden der jeweiligen Konfiguration in einzelne Klassen ausgelagert wurden. Ebenso wurde die Datenhaltung der Konfiguration in einem Baum in einer extra Klassenstruktur ausgelagert.
-
 
 ```mermaid
 classDiagram
@@ -64,16 +60,12 @@ class ConfigTree{
 
 [PluginLoader Commit](https://github.com/DerBurri/smarthome-bridge/commit/aecbe9f6d3658bf414a86da1dd894667569c99ff)
 
-
 Durch das [IPlugin](https://github.com/DerBurri/smarthome-bridge/commit/aecbe9f6d3658bf414a86da1dd894667569c99ff#diff-50c18d409e441b9188e15809e03c52c4b1fa00e41fddbc72027f05a46a6e231c) Interface im [Loader](https://github.com/DerBurri/smarthome-bridge/commit/aecbe9f6d3658bf414a86da1dd894667569c99ff#diff-38dfacc66e23f9be8438934e7978d8bd75a9665289d8ed35aed6b278a3745346) Programmteil unserer Anwendung wird das Open-Closed Principle umgesetzt.
 
-Das IPlugin Interface stellt die `load` Methode bereit, die von jedem Kernplugin implementiert werden muss. (Beispiel für Plugin: [ServletPlugin](https://github.com/DerBurri/smarthome-bridge/commit/aecbe9f6d3658bf414a86da1dd894667569c99ff#diff-5aedecd249d70e5b233e7a7eeb944ed3555885569d1afa1f67e478200157de59)) Durch die Implementierung der `Load` Methode in jedem Kernplugin, wird sichergestellt dass jedes Plugin seine eigene Initialisierung durchführen kann, ohne dass bestehender Code der `Loader` oder `Core` Klasse verändert wird.
+Das IPlugin Interface stellt die `load` Methode bereit, die von jedem Kernplugin implementiert werden muss. (Beispiel für Plugin: [ServletPlugin](https://github.com/DerBurri/smarthome-bridge/commit/aecbe9f6d3658bf414a86da1dd894667569c99ff#diff-5aedecd249d70e5b233e7a7eeb944ed3555885569d1afa1f67e478200157de59)) Durch die Implementierung der `load` Methode in jedem Kernplugin, wird sichergestellt dass jedes Plugin seine eigene Initialisierung durchführen kann, ohne dass bestehender Code der `Loader` oder `Core` Klasse verändert wird.
 So können verschiedene Plugins dynamisch vom Kern oder einem externen Loader geladen und an den Kern angedockt werden.
 
-
-
 ```java
-
 package pluginmanager;
 
 
@@ -96,7 +88,7 @@ Der [Loader](https://github.com/DerBurri/smarthome-bridge/commit/aecbe9f6d3658bf
 
 ### Liskov Substitution Principle
 
-In der `Configuration` Klassenhierachie, die bereits in [Klasse Configuration](#klasse-configuration) beschrieben wurde, wird das Liskov Substituion Principle umgesetzt. Der Commit in der das Liskov Substitution Principle umgesetzt wurde ist der gleiche wie der Commit in dem das Single Responsibility Principle umgesetzt wurde: [Configuration Commit](https://github.com/DerBurri/smarthome-bridge/commit/741bc5e5bccf22525ae1ef67f4d1b8da208c490b)
+In der `Configuration` Klassenhierarchie, die bereits in der [Klasse Configuration](#klasse-configuration) beschrieben wurde, wird das Liskov Substituion Principle umgesetzt. Der Commit in der das Liskov Substitution Principle umgesetzt wurde ist der gleiche wie der Commit in dem das Single Responsibility Principle umgesetzt wurde: [Configuration Commit](https://github.com/DerBurri/smarthome-bridge/commit/741bc5e5bccf22525ae1ef67f4d1b8da208c490b)
 
 Die Klassen `ConfigMap` und `ConfigKey` erben von der Klasse `ConfigTree`. Die einzelnen Klassen haben dabei folgende Funktion.
 
@@ -119,6 +111,8 @@ Die im Abschnitt "[Dekorierer Pattern](#Dekorierer Pattern)" beschriebenen Klass
 Das Dependency Inversion Principle wird im Kernteil des Porgammes durch die Verwendung von Interfaces durchgesetzt. 
 
 Desweiteren wird das Inversion of Control (IoC) Muster verwendet.
+
+Zur Verwendung des Principles im Minecraft Smarthome findet sich im Kapitel Clean Archtitecture im entsprechenden Abschnitt ein Beispiel.
 
 #### Abhängikeit von abstrakten Schnittstellen
 
@@ -179,7 +173,7 @@ Im aktuellen Zustand des Projektes werden Basisfunktionalitäten wie Nachrichten
 
 ### Lose Kopplung
 
-Lose Kopplung wird unter anderem durch die Anwendung des Liskov Substitution Principle, Interface Segregation Principle und Dependency Inversion principle sowie den Aufbau nach der Clean Architecture umgesetzt.
+Lose Kopplung wird unter anderem durch die Anwendung des Liskov Substitution Principle, Interface Segregation Principle und Dependency Inversion Principle sowie den Aufbau nach der Clean Architecture umgesetzt. All diese Methoden schwächen starke Abhängigkeiten und machen einzelne Codestücke austauschbarer.
 
 ### Hohe Kohäsion
 
@@ -189,6 +183,14 @@ Hohe Kohäsion wird unter anderem durch die Anwendung des Single Responsibility 
 
 Das DRY-Prinzip wurde woimmer möglich umgesetzt, indem mit verschiedenen Mechaniken wie der Clean Architecture, Design Patterns oder der Anwendung der anderen, konkreteren Programming Principles eine lose Kopplung erreicht und damit ein Aufrufen bereits bestehenden Codes aus einem anderen Kontext ermöglicht wurde.
 
+Beispielsweise sorgen das Single Responsibility und Interface Segregation Principle dafür, dass Code ohne Kontext, der nicht zwingend notwendig ist, verwendet werden kann. Durch Dependency Inversion und Injection kann eine Instanz einer solchen, bereis frei nutzbaren Klasse, auch einfach an anderer Stelle verwendet werden. Im Minecraft Smarthome wird beispielsweise die Klasse [SadDeviceProvider](https://github.com/DerBurri/smarthome-bridge/blob/9f45cc5fca3193afae48f73958938be557f362d3/plugins/minecraft-plugin/controller/src/main/java/home/smart/minecraft_plugin/controller/start/ControllerStarter.java#L38) mehrfach instantiiert und genutzt.
+
+Natürlich wurde auch im "Kleinen" das DRY-Prinzip umgesetzt, indem beispielsweise Code innerhalb von Klassen in Methoden ausgelagert und diese dann von mehreren Stellen aufgerufen werden. Ein Beispiel hierzu findet sich in der Klasse [SadLogger](https://github.com/DerBurri/smarthome-bridge/blob/9f45cc5fca3193afae48f73958938be557f362d3/plugins/minecraft-plugin/minecraft/src/main/java/home/smart/minecraft_plugin/minecraft/control/SadLogger.java#L17).
+
 ## DRY
 
 Das DRY-Prinzip wurde woimmer möglich umgesetzt, indem mit verschiedenen Mechaniken wie der Clean Architecture, Design Patterns oder der Anwendung der anderen, konkreteren Programming Principles eine lose Kopplung erreicht und damit ein Aufrufen bereits bestehenden Codes aus einem anderen Kontext ermöglicht wurde.
+
+Beispielsweise sorgen das Single Responsibility und Interface Segregation Principle dafür, dass Code ohne Kontext, der nicht zwingend notwendig ist, verwendet werden kann. Durch Dependency Inversion und Injection kann eine Instanz einer solchen, bereis frei nutzbaren Klasse, auch einfach an anderer Stelle verwendet werden. Im Minecraft Smarthome wird beispielsweise die Klasse [SadDeviceProvider](https://github.com/DerBurri/smarthome-bridge/blob/9f45cc5fca3193afae48f73958938be557f362d3/plugins/minecraft-plugin/controller/src/main/java/home/smart/minecraft_plugin/controller/start/ControllerStarter.java#L38) mehrfach instantiiert und genutzt.
+
+Natürlich wurde auch im "Kleinen" das DRY-Prinzip umgesetzt, indem beispielsweise Code innerhalb von Klassen in Methoden ausgelagert und diese dann von mehreren Stellen aufgerufen werden. Ein Beispiel hierzu findet sich in der Klasse [SadLogger](https://github.com/DerBurri/smarthome-bridge/blob/9f45cc5fca3193afae48f73958938be557f362d3/plugins/minecraft-plugin/minecraft/src/main/java/home/smart/minecraft_plugin/minecraft/control/SadLogger.java#L17).

@@ -1,6 +1,5 @@
 # Advanced Software Engineering Smarthome Bridge
 
-
 ## Authors
 
 Maximilian Burr + Cedric Becker
@@ -9,13 +8,12 @@ Maximilian Burr + Cedric Becker
 
 Eine Smarthome Bridge, ermöglicht es verschiedene Smarthome Systeme unterschiedlicher Hersteller durch Plugins anzubinden. Dies bedeutet, dass die Benutzer dieser Bridge die Freiheit haben Geräte unterschiedlicher Marken und Modelle miteinander zu verbinden. Dadurch kann ein nahtloses Smarthome-Erlebnis geschaffen werden und hilft den Dschungel an am Markt erhätlichen Systemem etwas zu lichten. Die Smarthome Bridge bietet durch die Plugin Funktionalität eigene Möglichkeiten ein Frontend anzubinden. Dazu bietet die Bridge ein Interface an, was von anderen Programmteilen implementiert werden kann, um an die Bridge anzukoppeln.
 
-
 ## Software Design Core
 
 Die Anwendung wird in mehrere unabhängig lauffähige Teile getrennt. Die unabhängigen Module werden mittels eines Buildsystems unabhängig voneinander verwaltet. Dazu verwenden wir das Buildsystem Maven für Java.
 
-
 ### Kernteil (Bridge)
+
 Der Kernteil übernimmt die Kommunikation und Verwaltung der einzelnen Systeme.
 Er verwaltet eine Konfiguration und kennt alle Geräte. Übernimmt die Kommunikation und die Transformation der Nachrichten für die einzelnen Smarthome Systeme die mit der SmartHome Bridge angesprochen werden.
 
@@ -23,7 +21,6 @@ Um die Funktionalität des Kerns unabhängiger von Drittbibliotheken zu gestalte
 
 Neue Features für die Bridge können somit als Plugin angebunden werden.
 Im folgenden Klassendiagramm ist der Entwurf ersichtlich, den wir uns für die Bridge überlegt haben. Das Tool ist noch lange nicht fertig und braucht noch sehr viel Arbeit. Die grundlegenden Strukturen zur Anbindung sind jedoch bereits implementiert und in folgendem Diagramm ersichtlich. Im momentanen Zustand im [Repo](https://github.com/DerBurri/smarthome-bridge) ist diese Struktur auch noch nicht komplet umgesetzt geschweige den Vollständig. Zu Beginn des Projektes war ich der Ansicht es wäre sinnvoll einzelne `Plugins` wie die Configuration oder den EventPublisher als feste Bestandteile des Kerns zu sehen. Um das System jedoch komplett modular zu halten, wollte ich jedoch versuchen alle Elemente lose an den Kern zu koppeln.
-
 
 ```mermaid
 %%{init: {'theme':'forest'}}%%
@@ -91,7 +88,7 @@ class ICoreFeatureProvider{
 }
 class ApplicationState{
     <<enumeration>>
-    
+
 }
 
 class IPlugin {
@@ -110,7 +107,6 @@ class IPublisher {
 class IReceiver {
   +receive(String message)
 }
-
 ```
 
 ### Minecraft-Plugin
