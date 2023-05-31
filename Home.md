@@ -2,6 +2,8 @@
 
 Das gesamte [Wiki](https://github.com/DerBurri/smarthome-bridge/wiki) ist mit hochauflösenden Bildern auf Github verfügbar.
 
+Das [Repo](https://github.com/DerBurri/smarthome-bridge) ist öffentlich auf Github zu finden.
+
 ## Authors
 
 Maximilian Burr + Cedric Becker
