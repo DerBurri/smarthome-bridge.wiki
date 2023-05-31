@@ -24,7 +24,7 @@ Die [PluginFactory](https://github.com/DerBurri/smarthome-bridge/commit/1829c3d0
 Wenn sie zuordenbar ist wird eine Instanz der Klasse erstellt.
 Um zu testen, ob die `createPlugin`Methode der [PluginFactory](https://github.com/DerBurri/smarthome-bridge/commit/1829c3d083115c21a36a4c58ef0a75d970d97d89#diff-540f3577cd003d73c4ce87986dec9b8a9904fc15f3dcda31d84c8c4639adaa58) das erwünschte Verhalten zeigt,  wurde in [PluginFactoryTest](https://github.com/DerBurri/smarthome-bridge/commit/1829c3d083115c21a36a4c58ef0a75d970d97d89#diff-4c9035114c31fdbb145bd32c432ac416679a30a6fc3d37a552c604efc763e461) diese Implementierung der  [PluginFactory](https://github.com/DerBurri/smarthome-bridge/commit/1829c3d083115c21a36a4c58ef0a75d970d97d89#diff-540f3577cd003d73c4ce87986dec9b8a9904fc15f3dcda31d84c8c4639adaa58) mit Unit Tests getestet.
 
-Dabei wurden 2 Testäflle definiert:
+Dabei wurden 2 Testfälle definiert:
 
  - `createPlugin` mit inkorrekter Klasse aufgerufen
  - `createPlugin`mit korrekter Klasse aufgerufen
@@ -98,6 +98,8 @@ Und außerdem SadMinecraftCommandArgumentParser:
 ![Test Coverage SadMinecraftCommandArgumentParser](images/Minecraft-Smarthome-Test-Coverage-SadMinecraftCommandArgumentParser.png)
 
 Sämtliche missed Instructions und Branches betreffen hier ausschließlich Fehlerbehandlung des zu testenden Codes.
+
+#### Fun-Fact
 
 ```java
 int to = (int) Math.round(convertInternal(from, maxFrom, maxTo));

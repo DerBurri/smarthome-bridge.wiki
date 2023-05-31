@@ -58,7 +58,7 @@ Das Rückgeben von leeren Optionals verhindert das Extrahieren von Methoden an d
 
 ### Extrahieren von Methoden
 
-Somit können nun auch mehrere Methoden von `extractBlockIdentifier` extrahiert werden. Eine neue innere Klasse von SadMinecraftCommandArgumentParser namens `BlockIdentifierBuilder` wurde erstellt, die als Attribute die Bestandteile des Ergebnisses enthält und durch die extrahierten Methoden "gefüllt" wird. Die Aufteilung in Methoden entspricht größtenteils der vorher erkannten Struktur:
+Somit können nun auch mehrere Methoden von `extractBlockIdentifier` extrahiert werden. Eine neue innere Klasse von SadMinecraftCommandArgumentParser namens `BlockIdentifierParser` wurde erstellt, die als Attribute die Bestandteile des Ergebnisses enthält und durch die extrahierten Methoden "gefüllt" wird. Die Aufteilung in Methoden entspricht größtenteils der vorher erkannten Struktur:
 
 - Parameter lesen und erkennen, ob der Parameter die X-Koordinate oder die Welt spezifiziert (`getAndParseWorldIdentifierAndX`)
   
